@@ -7,11 +7,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/chocolate_item.dart';
 
 /// Локальное хранилище настроек, выбранного магазина, кэша цен и правок Тир 1.
-/// Реализовано через SharedPreferences + локальные JSON-файлы, чтобы одинаково
-/// стабильно работать на Android и Windows без нативных SQLite-DLL.
+/// Реализовано через SharedPreferences + локальные JSON-файлы.
 class StorageService {
   static const _kSelectedStore = 'selected_store_json';
   static const _kCatalogUrl = 'remote_catalog_url';
+  static const _kGasSyncUrl = 'gas_sync_url';
   static const _kTier1Overrides = 'tier1_overrides_json';
 
   Future<StoreInfo> loadSelectedStore() async {
@@ -38,6 +38,16 @@ class StorageService {
   Future<void> saveRemoteCatalogUrl(String url) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kCatalogUrl, url.trim());
+  }
+
+  Future<String> loadGasSyncUrl() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_kGasSyncUrl) ?? '';
+  }
+
+  Future<void> saveGasSyncUrl(String url) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kGasSyncUrl, url.trim());
   }
 
   Future<Map<String, String>> loadTier1Overrides() async {

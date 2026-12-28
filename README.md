@@ -1,23 +1,17 @@
-# Тир-лист шоколада lenta.com (Android APK + Windows EXE)
+# Тир-лист шоколада Lenta v0.2.0 (Android APK + Windows EXE)
 
-Отдельный кроссплатформенный Flutter-проект с локальным кэшем цен, матрицей «Тир 2 (Выгода)» 4×4 и обновлением базы `catalog_v1.json` без переустановки приложения.
+Репозиторий: `FidRay16/lenta-tierlist`
 
-> **Важно:** существующая Google-таблица «Реестр шоколада lenta.com», файл `lenta_tierlist_v6.html` и расписание по понедельникам **не изменяются** — база `catalog_v1.json` (482 SKU) снята в режиме read-only.
+## Что нового в v0.2.0
+- Убран ручной импорт JSON и удалён плагин `file_picker` (причина ошибки Android SDK 34/36).
+- Добавлен встроенный мини-браузер (WebView на Android и WebView2 на Windows) для обновления цен прямо в открытой сессии `lenta.com`.
+- Товары, временно пропавшие из наличия, **не удаляются** — они помечаются «Нет в наличии» с сохранением старой цены и Тир 1.
+- Встроено автообновление напрямую с GitHub Releases (`FidRay16/lenta-tierlist`).
+- Добавлен готовый скрипт безопасной неразрушающей синхронизации с Google Таблицей (`tools/google_apps_script_sync.gs`).
+- В `.github/workflows/build.yml` запускается `flutter test test/tier_calculator_test.dart` на обеих платформах.
 
-## Что выяснено по lenta.com и Брянску
-- **Магазин Брянск, Объездная ул., 30 (ТЦ Аэропарк):** `storeId = 3313` (подтверждён в открытом репозитории `Far-g-Us/price_aggregator`).
-- **Антибот-защита:** прямой HTTP-запрос к каталогу `lenta.com` и `api-gateway` блокируется **QRATOR/WAF** (`HTTP 401`, требуется JS-установка cookie).
-- Поэтому в `LentaPriceService` заложены:
-  1. Проверка прямого запроса с честным сообщением о блокировке QRATOR;
-  2. Рабочий резервный импорт JSON цен из локального скрипта `tools/fetch_prices_playwright.py`;
-  3. Заготовка под WebView-режим внутри приложения.
-
-## Как собрать APK и EXE автоматически
-1. Создайте новый репозиторий на GitHub и загрузите содержимое этой папки.
-2. Для ручного запуска перейдите в **Actions → Build Android APK & Windows EXE → Run workflow**.
-3. Для публикации в **GitHub Releases** поставьте тег, например:
-   ```bash
-   git tag v0.1.0
-   git push origin v0.1.0
-   ```
-   Workflow автоматически сгенерирует папки `android/` и `windows/` (если их нет), прогонит `flutter test`, соберёт `app-release.apk` и `lenta-chocolate-windows-x64.zip`.
+## Выпуск релиза
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```

@@ -37,13 +37,13 @@ class StoreInfo {
 class PriceSnapshot {
   final double priceCard;
   final double priceReg;
-  final bool? inStock;
+  final bool inStock;
   final String updatedAt;
 
   const PriceSnapshot({
     required this.priceCard,
     required this.priceReg,
-    this.inStock,
+    this.inStock = true,
     required this.updatedAt,
   });
 
@@ -52,14 +52,14 @@ class PriceSnapshot {
   Map<String, dynamic> toJson() => {
         'price_card': priceCard,
         'price_reg': priceReg,
-        if (inStock != null) 'in_stock': inStock,
+        'in_stock': inStock,
         'updated_at': updatedAt,
       };
 
   factory PriceSnapshot.fromJson(Map<String, dynamic> json) => PriceSnapshot(
         priceCard: (json['price_card'] as num?)?.toDouble() ?? 0.0,
         priceReg: (json['price_reg'] as num?)?.toDouble() ?? 0.0,
-        inStock: json['in_stock'] as bool?,
+        inStock: json['in_stock'] as bool? ?? true,
         updatedAt: json['updated_at'] as String? ?? '',
       );
 }
@@ -77,6 +77,7 @@ class ChocolateItem {
   final double priceLast;
   final double priceCard;
   final double priceReg;
+  final bool inStock;
   final String verdict;
   final List<String> tags;
   final String updatedAt;
@@ -94,14 +95,14 @@ class ChocolateItem {
     required this.priceLast,
     this.priceCard = 0,
     this.priceReg = 0,
+    this.inStock = true,
     this.verdict = '',
     this.tags = const [],
     required this.updatedAt,
   });
 
-  double get effectivePrice => priceCard > 0
-      ? priceCard
-      : (priceReg > 0 ? priceReg : priceLast);
+  double get effectivePrice =>
+      priceCard > 0 ? priceCard : (priceReg > 0 ? priceReg : priceLast);
 
   double get pricePerGram => weightG > 0 ? effectivePrice / weightG : 0.0;
 
@@ -110,6 +111,7 @@ class ChocolateItem {
     double? priceLast,
     double? priceCard,
     double? priceReg,
+    bool? inStock,
     String? updatedAt,
   }) {
     return ChocolateItem(
@@ -125,6 +127,7 @@ class ChocolateItem {
       priceLast: priceLast ?? this.priceLast,
       priceCard: priceCard ?? this.priceCard,
       priceReg: priceReg ?? this.priceReg,
+      inStock: inStock ?? this.inStock,
       verdict: verdict,
       tags: tags,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -148,6 +151,7 @@ class ChocolateItem {
       priceLast: priceLast,
       priceCard: priceCard,
       priceReg: priceReg,
+      inStock: json['in_stock'] as bool? ?? true,
       verdict: json['verdict'] as String? ?? '',
       tags: (json['tags'] as List<dynamic>?)
               ?.map((e) => e.toString())
@@ -170,6 +174,7 @@ class ChocolateItem {
         'price_last': priceLast,
         'price_card': priceCard,
         'price_reg': priceReg,
+        'in_stock': inStock,
         'verdict': verdict,
         'tags': tags,
         'updated_at': updatedAt,

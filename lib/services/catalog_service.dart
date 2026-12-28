@@ -20,8 +20,7 @@ class CatalogLoadResult {
   });
 }
 
-/// Загрузка встроенной базы catalog_v1.json и обновление по URL (например GitHub Raw)
-/// без переустановки приложения.
+/// Загрузка встроенной базы catalog_v1.json и обновление по URL (JSON или CSV).
 class CatalogService {
   final StorageService storage;
 
@@ -31,13 +30,13 @@ class CatalogService {
     final savedRemote = await storage.loadSavedCatalogJson();
     if (savedRemote != null && savedRemote.isNotEmpty) {
       try {
-        return _parseCatalog(savedRemote, sourceLabel: 'Локальный кэш (обновлённый)');
+        return _parseCatalogJson(savedRemote, sourceLabel: 'Обновлённая база');
       } catch (_) {
         // Откат к встроенной базе
       }
     }
     final bundled = await rootBundle.loadString('assets/catalog_v1.json');
-    return _parseCatalog(bundled, sourceLabel: 'Встроенная база v1');
+    return _parseCatalogJson(bundled, sourceLabel: 'Встроенная база v1');
   }
 
   Future<CatalogLoadResult> fetchFromUrl(String url) async {
@@ -47,13 +46,13 @@ class CatalogService {
       throw Exception('Ошибка загрузки базы: HTTP ${res.statusCode}');
     }
     final body = utf8.decode(res.bodyBytes);
-    final parsed = _parseCatalog(body, sourceLabel: 'Обновлено из URL');
+    final parsed = _parseCatalogJson(body, sourceLabel: 'Обновлено из URL');
     await storage.saveCatalogJson(body);
     await storage.saveRemoteCatalogUrl(url);
     return parsed;
   }
 
-  CatalogLoadResult _parseCatalog(String raw, {required String sourceLabel}) {
+  CatalogLoadResult _parseCatalogJson(String raw, {required String sourceLabel}) {
     final data = jsonDecode(raw) as Map<String, dynamic>;
     final list = (data['items'] as List<dynamic>? ?? [])
         .map((e) => ChocolateItem.fromJson(e as Map<String, dynamic>))
