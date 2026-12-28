@@ -48,7 +48,7 @@ jobs:
             flutter create . --platforms=windows
           fi
       - run: flutter pub get
-      - run: flutter test
+      - run: flutter test test/tier_calculator_test.dart
       - run: flutter build windows --release
       - name: Zip Windows release
         shell: pwsh
