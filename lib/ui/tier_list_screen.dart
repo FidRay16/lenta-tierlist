@@ -154,9 +154,8 @@ class _TierListScreenState extends State<TierListScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Антибот-защита lenta.com'),
         content: Text(
-          '$reason
+          '$reason\n\n'
 
-'
           'Вы можете прямо сейчас загрузить JSON цен, собранный локальным '
           'скриптом tools/fetch_prices_playwright.py.',
         ),
