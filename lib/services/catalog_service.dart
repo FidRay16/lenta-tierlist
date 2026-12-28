@@ -20,7 +20,7 @@ class CatalogLoadResult {
   });
 }
 
-/// Загрузка встроенной базы catalog_v1.json и обновление по URL (JSON или CSV).
+/// Загрузка встроенной базы catalog_v1.json и обновление по URL.
 class CatalogService {
   final StorageService storage;
 
@@ -36,7 +36,7 @@ class CatalogService {
       }
     }
     final bundled = await rootBundle.loadString('assets/catalog_v1.json');
-    return _parseCatalogJson(bundled, sourceLabel: 'Встроенная база v1');
+    return _parseCatalogJson(bundled, sourceLabel: 'Встроенная база');
   }
 
   Future<CatalogLoadResult> fetchFromUrl(String url) async {
@@ -62,7 +62,7 @@ class CatalogService {
     }
     return CatalogLoadResult(
       items: list,
-      version: (data['catalog_version'] ?? '1.0.0').toString(),
+      version: (data['catalog_version'] ?? '1.1.0').toString(),
       updatedAt: (data['updated_at'] ?? '').toString(),
       sourceLabel: sourceLabel,
     );

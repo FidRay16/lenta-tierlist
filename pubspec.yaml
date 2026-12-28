@@ -1,7 +1,7 @@
 name: lenta_chocolate_tierlist
-description: Кроссплатформенный тир-лист шоколада lenta.com (Android + Windows) со встроенным WebView, автообновлением и матрицей Тир 2.
+description: Кроссплатформенный тир-лист шоколада lenta.com (Android + Windows) со встроенным WebView, журналом цен и автообновлением.
 publish_to: "none"
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ">=3.3.0 <4.0.0"

@@ -2,15 +2,21 @@ import 'dart:convert';
 
 import '../models/chocolate_item.dart';
 
-/// Генератор JS-сборщика цен, который исполняется прямо внутри WebView
-/// на открытой сессии https://lenta.com/ (после прохождения QRATOR/капчи).
+/// Генератор ускоренного JS-сборщика цен (батчами по 6 параллельных запросов
+/// с автоматической паузой при 429/QRATOR) + подавление запроса геолокации.
 class LentaJsCollector {
-  /// [isWindowsBridge] = true использует `window.chrome.webview.postMessage(...)`,
-  /// false (Android) использует `LentaBridge.postMessage(...)`.
+  /// JS-скрипт, который подавляет браузерный запрос геолокации lenta.com.
+  static const String suppressGeolocationScript =
+      'try { if (navigator.geolocation) { '
+      'navigator.geolocation.getCurrentPosition = function(_, err){ if (err) err({code:1, message:"denied"}); }; '
+      'navigator.geolocation.watchPosition = function(_, err){ if (err) err({code:1, message:"denied"}); return 0; }; '
+      '} } catch(e) {}';
+
   static String buildCollectorScript({
     required String storeId,
     required List<ChocolateItem> items,
     required bool isWindowsBridge,
+    int concurrency = 6,
   }) {
     final targets = items
         .map((it) => {
@@ -31,39 +37,42 @@ class LentaJsCollector {
       '  window.__lentaCollectorCancel = false;',
       '  const items = $targetsJson;',
       '  const storeId = "$storeId";',
+      '  const BATCH = $concurrency;',
       '  const sleep = (ms) => new Promise(r => setTimeout(r, ms));',
-      '  let done = 0, ok = 0, oos = 0, errs = 0;',
-      '  function parsePriceFromHtml(html) {',
-      '    let reg = 0, card = 0, inStock = true;',
-      '    if (/нет в наличии|товар закончился|outofstock/i.test(html)) inStock = false;',
+      '  let done = 0, ok = 0, oos = 0, errs = 0, backoffMs = 180;',
+      '  function parseProductHtml(html) {',
+      '    let reg = 0, card = 0, inStock = true, fullComp = "";',
+      r'    if (/нет в наличии|товар закончился|outofstock/i.test(html)) inStock = false;',
       r'    const mCard = html.match(/"cardPrice"\s*:\s*\{[^}]*"value"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i) || html.match(/"price"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i);',
       r'    const mReg = html.match(/"regularPrice"\s*:\s*\{[^}]*"value"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i) || html.match(/"priceRegular"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i);',
+      r'    const mComp = html.match(/"composition"\s*:\s*"([^"]{15,1200})"/i);',
       '    if (mCard) card = parseFloat(mCard[1]) || 0;',
       '    if (mReg) reg = parseFloat(mReg[1]) || 0;',
+      '    if (mComp) fullComp = mComp[1].replace(/\\u003c[^>]*>/g, " ").replace(/\\n/g, " ").trim();',
       '    if (card === 0 && reg > 0) card = reg;',
       '    if (reg === 0 && card > 0) reg = card;',
-      '    return { card, reg, inStock };',
+      '    return { card, reg, inStock, fullComp };',
       '  }',
-      '  for (const item of items) {',
-      '    if (window.__lentaCollectorCancel) {',
-      '      send({ type: "cancelled", done, total: items.length, ok, oos, errs });',
-      '      window.__lentaCollectorRunning = false;',
-      '      return;',
-      '    }',
+      '  async function processOne(item) {',
+      '    if (window.__lentaCollectorCancel) return;',
       '    try {',
       '      const resp = await fetch(item.url, { credentials: "include" });',
-      '      if (resp.status === 404) {',
+      '      if (resp.status === 429 || resp.status === 503) {',
+      '        backoffMs = Math.min(2500, backoffMs + 400);',
+      '        errs++;',
+      '      } else if (resp.status === 404) {',
       '        oos++;',
-      '        send({ type: "item", sku: item.sku, in_stock: false, price_card: 0, price_reg: 0, store_id: storeId });',
+      '        send({ type: "item", sku: item.sku, in_stock: false, price_card: 0, price_reg: 0, full_comp: "", store_id: storeId });',
       '      } else if (resp.ok) {',
       '        const html = await resp.text();',
-      '        const parsed = parsePriceFromHtml(html);',
+      '        const parsed = parseProductHtml(html);',
       '        if (parsed.card > 0 || parsed.reg > 0) {',
       '          ok++;',
-      '          send({ type: "item", sku: item.sku, in_stock: parsed.inStock, price_card: parsed.card, price_reg: parsed.reg, store_id: storeId });',
+      '          backoffMs = Math.max(120, backoffMs - 20);',
+      '          send({ type: "item", sku: item.sku, in_stock: parsed.inStock, price_card: parsed.card, price_reg: parsed.reg, full_comp: parsed.fullComp, store_id: storeId });',
       '        } else if (!parsed.inStock) {',
       '          oos++;',
-      '          send({ type: "item", sku: item.sku, in_stock: false, price_card: 0, price_reg: 0, store_id: storeId });',
+      '          send({ type: "item", sku: item.sku, in_stock: false, price_card: 0, price_reg: 0, full_comp: parsed.fullComp, store_id: storeId });',
       '        } else {',
       '          errs++;',
       '        }',
@@ -74,10 +83,17 @@ class LentaJsCollector {
       '      errs++;',
       '    }',
       '    done++;',
-      '    if (done % 1 === 0) {',
-      '      send({ type: "progress", done, total: items.length, ok, oos, errs });',
+      '  }',
+      '  for (let i = 0; i < items.length; i += BATCH) {',
+      '    if (window.__lentaCollectorCancel) {',
+      '      send({ type: "cancelled", done, total: items.length, ok, oos, errs });',
+      '      window.__lentaCollectorRunning = false;',
+      '      return;',
       '    }',
-      '    await sleep(380);',
+      '    const slice = items.slice(i, i + BATCH);',
+      '    await Promise.all(slice.map(processOne));',
+      '    send({ type: "progress", done, total: items.length, ok, oos, errs });',
+      '    await sleep(backoffMs);',
       '  }',
       '  window.__lentaCollectorRunning = false;',
       '  send({ type: "done", done, total: items.length, ok, oos, errs });',

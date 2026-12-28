@@ -6,13 +6,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/chocolate_item.dart';
 
-/// Локальное хранилище настроек, выбранного магазина, кэша цен и правок Тир 1.
-/// Реализовано через SharedPreferences + локальные JSON-файлы.
+/// Локальное хранилище настроек, выбранного магазина, кэша цен,
+/// журнала изменений цен и правок Тир 1.
 class StorageService {
   static const _kSelectedStore = 'selected_store_json';
   static const _kCatalogUrl = 'remote_catalog_url';
   static const _kGasSyncUrl = 'gas_sync_url';
   static const _kTier1Overrides = 'tier1_overrides_json';
+  static const _kRefreshHistory = 'refresh_history_json';
 
   Future<StoreInfo> loadSelectedStore() async {
     final prefs = await SharedPreferences.getInstance();
@@ -67,6 +68,31 @@ class StorageService {
     final current = await loadTier1Overrides();
     current[sku] = tier1;
     await prefs.setString(_kTier1Overrides, jsonEncode(current));
+  }
+
+  Future<List<PriceRefreshReport>> loadRefreshHistory() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_kRefreshHistory);
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final list = jsonDecode(raw) as List<dynamic>;
+      return list
+          .map((e) => PriceRefreshReport.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> prependRefreshReport(PriceRefreshReport report) async {
+    final prefs = await SharedPreferences.getInstance();
+    final current = await loadRefreshHistory();
+    final updated = [report, ...current];
+    if (updated.length > 20) updated.removeRange(20, updated.length);
+    await prefs.setString(
+      _kRefreshHistory,
+      jsonEncode(updated.map((r) => r.toJson()).toList()),
+    );
   }
 
   Future<File> _priceCacheFile(String storeId) async {

@@ -12,7 +12,7 @@ class SyncResult {
   const SyncResult({required this.success, required this.message});
 }
 
-/// Безопасная неразрушающая отправка обновлённых цен в Google Apps Script.
+/// Безопасная неразрушающая отправка цен в Google Apps Script.
 class SyncService {
   Future<SyncResult> pushPricesToSheet({
     required String gasWebAppUrl,
@@ -23,7 +23,7 @@ class SyncService {
     if (trimmed.isEmpty) {
       return const SyncResult(
         success: false,
-        message: 'Не указан URL веб-приложения Google Apps Script.',
+        message: 'Не указан URL Google Apps Script.',
       );
     }
 
@@ -64,7 +64,7 @@ class SyncService {
       if (res.statusCode == 200 || res.statusCode == 302) {
         return SyncResult(
           success: true,
-          message: 'Отправлено ${items.length} SKU в Google Таблицу.',
+          message: 'Синхронизировано ${items.length} SKU с Google Таблицей.',
         );
       }
       return SyncResult(

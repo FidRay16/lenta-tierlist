@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.0",
-  "source": "lenta_tierlist_v6.html (read-only snapshot)",
+  "catalog_version": "1.1.0",
+  "source": "lenta_tierlist_v6.html + read-only sync from Google Sheet audit (28.12.2026)",
   "default_store": {
     "city": "Брянск",
     "address": "Объездная ул., 30 (ТЦ Аэропарк)",
     "store_id": "3313",
     "note": "Идентификатор магазина 3313 подтверждён в открытом репозитории Far-g-Us/price_aggregator; прямой доступ к каталогу lenta.com защищён QRATOR/WAF."
   },
-  "updated_at": "2026-12-28T15:43:02Z",
+  "updated_at": "2026-12-28T18:05:00Z",
   "total_sku": 482,
   "items": [
     {
@@ -29,7 +29,9 @@
         "какао 43%",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "904812",
@@ -49,7 +51,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "737338",
@@ -70,7 +74,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "44123",
@@ -90,7 +96,9 @@
         "пальма, ши (2/8)",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "44122",
@@ -110,7 +118,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "295740",
@@ -130,7 +140,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916153",
@@ -149,7 +161,9 @@
       "tags": [
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "63959",
@@ -169,7 +183,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "376605",
@@ -189,7 +205,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "51961",
@@ -209,7 +227,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "134711",
@@ -229,7 +249,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "176710",
@@ -249,7 +271,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "519227",
@@ -269,7 +293,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "743386",
@@ -289,7 +315,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916147",
@@ -308,7 +336,9 @@
       "tags": [
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "428287",
@@ -328,7 +358,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "392546",
@@ -348,7 +380,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "614354",
@@ -368,7 +402,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "614408",
@@ -388,7 +424,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "477407",
@@ -409,7 +447,9 @@
         "ароматизаторы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "773204",
@@ -430,7 +470,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "773232",
@@ -451,7 +493,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "461103",
@@ -471,7 +515,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "461099",
@@ -491,7 +537,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "461108",
@@ -512,7 +560,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916145",
@@ -532,7 +582,9 @@
         "какао 35%",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "714240",
@@ -552,7 +604,9 @@
         "ЭКМ/жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916155",
@@ -572,7 +626,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916154",
@@ -592,7 +648,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "598927",
@@ -612,7 +670,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "763928",
@@ -632,7 +692,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "371232",
@@ -652,7 +714,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "371234",
@@ -672,7 +736,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "626775",
@@ -692,7 +758,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "554604",
@@ -712,7 +780,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "371233",
@@ -732,7 +802,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "567759",
@@ -752,7 +824,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "740087",
@@ -772,7 +846,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "359981",
@@ -793,7 +869,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "905989",
@@ -813,7 +891,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "905988",
@@ -833,7 +913,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "750801",
@@ -853,7 +935,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "703512",
@@ -873,7 +957,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "238699",
@@ -893,7 +979,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "238672",
@@ -913,7 +1001,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "238687",
@@ -933,7 +1023,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "238675",
@@ -953,7 +1045,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "359980",
@@ -974,7 +1068,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "185406",
@@ -995,7 +1091,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "461101",
@@ -1015,7 +1113,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "589914",
@@ -1036,7 +1136,9 @@
         "Е492",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "342641",
@@ -1056,7 +1158,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895851",
@@ -1075,7 +1179,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "611591",
@@ -1095,7 +1201,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "611589",
@@ -1115,7 +1223,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "909748",
@@ -1135,7 +1245,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "167711",
@@ -1155,7 +1267,9 @@
         "пальма, ши (2/8)",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "461106",
@@ -1176,7 +1290,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "736015",
@@ -1197,7 +1313,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "659081",
@@ -1218,7 +1336,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "885947",
@@ -1238,7 +1358,9 @@
         "какао 33%",
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "909726",
@@ -1258,7 +1380,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "736016",
@@ -1279,7 +1403,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "275356",
@@ -1299,7 +1425,9 @@
         "пальма, ши (2/8)",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "638286",
@@ -1320,7 +1448,9 @@
         "кокосовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748064",
@@ -1340,7 +1470,9 @@
         "какао 99%",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "319296",
@@ -1360,7 +1492,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "495668",
@@ -1380,7 +1514,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "529134",
@@ -1400,7 +1536,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "605938",
@@ -1421,7 +1559,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "359982",
@@ -1442,7 +1582,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "906169",
@@ -1462,7 +1604,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "464507",
@@ -1482,7 +1626,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "855415",
@@ -1501,7 +1647,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732245",
@@ -1522,7 +1670,9 @@
         "Е476",
         "ароматизатор"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732246",
@@ -1544,7 +1694,9 @@
         "Е476",
         "ароматизатор"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "679145",
@@ -1563,7 +1715,9 @@
       "tags": [
         "чисто"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "679144",
@@ -1582,7 +1736,9 @@
       "tags": [
         "чисто"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "679101",
@@ -1601,7 +1757,9 @@
       "tags": [
         "чисто"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "705450",
@@ -1621,7 +1779,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "705454",
@@ -1641,7 +1801,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "896466",
@@ -1662,7 +1824,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "896464",
@@ -1682,7 +1846,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "701373",
@@ -1702,7 +1868,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "701369",
@@ -1722,7 +1890,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "701370",
@@ -1742,7 +1912,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "701368",
@@ -1762,7 +1934,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "701372",
@@ -1782,7 +1956,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711659",
@@ -1790,7 +1966,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, какао тертое, масло какао, молоко сухое, фундук, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/711659/catalog-image/bb958677-d960-4942-9285-d98c77f7a492.png",
       "url": "https://lenta.com/product/shokolad-s-fundukom-rossiya-80g-711659/",
@@ -1802,7 +1978,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711581",
@@ -1810,7 +1988,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, изюм, какао тертое, масло какао, молоко сухое, фундук, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/711581/catalog-image/d8cb0712-36ac-43fb-b269-e8b886194b3b.png",
       "url": "https://lenta.com/product/shokolad-s-fundukom-i-izyumom-rossiya-80g-711581/",
@@ -1822,7 +2000,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711661",
@@ -1830,7 +2010,7 @@
       "type": "Белый",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, масло какао, молоко сухое, миндаль, стружка кокосовая, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/711661/catalog-image/3307cd53-b9df-4f62-92b4-923b6a89f4e6.png",
       "url": "https://lenta.com/product/shokolad-belyjj-s-mindalem-i-kokosovojj-struzhkojj-rossiya-80g-711661/",
@@ -1842,7 +2022,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711660",
@@ -1850,7 +2032,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, какао тертое, масло какао, молоко сухое, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/711660/catalog-image/875a4755-2794-4397-ace1-177ad5916dd0.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-rossiya-80g-711660/",
@@ -1862,7 +2044,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "744815",
@@ -1870,7 +2054,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, масло какао, молоко сухое, какао тертое, молочный жир, лецитины, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 75,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/744815/1ee26b9b-6bfa-403c-91b9-86075a1df444.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-ochen-molochnyjj-rossiya-75g-744815/",
@@ -1882,7 +2066,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "725520",
@@ -1901,7 +2087,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "741108",
@@ -1909,7 +2097,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, сухое цельное молоко, масло какао, какао тертое, лецитин соевый, Е476; без пальмы",
+      "composition": "мини-плитка 15 г, без пальмы",
       "weight_g": 15,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/741108/1ebd485a-6897-43a8-b4aa-1b9133ac5698.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-skazka-rossiya-15g-741108/",
@@ -1920,7 +2108,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "733375",
@@ -1928,7 +2118,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, масло какао, какао тертое, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 75,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/733375/e32175a9-50ea-433f-ba04-192308cfc1bb.png",
       "url": "https://lenta.com/product/shokolad-temnyjj-lyuks-rossiya-75g-733375/",
@@ -1940,7 +2130,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "737609",
@@ -1948,7 +2140,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, какао тертое, масло какао, молочный жир, спирт этиловый, лецитины, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 75,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/737609/d5673e36-2c55-404e-8c35-57d4d1991e16.png",
       "url": "https://lenta.com/product/shokolad-tjmnyjj-rossiya-75g-737609/",
@@ -1960,7 +2152,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "737608",
@@ -1968,7 +2162,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, какао тертое, миндаль, масло какао, молочный жир, спирт этиловый, лецитины, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 75,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/737608/0cac4048-1854-45c7-acbf-f1b113e9608a.png",
       "url": "https://lenta.com/product/shokolad-tjmnyjj-s-mindaljm-rossiya-75g-737608/",
@@ -1980,7 +2174,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "718665",
@@ -1988,7 +2184,7 @@
       "type": "Пористый",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, масло какао, сыворотка и молоко сухое, жир молочный, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/718665/11bf163b-ceb3-459b-979f-b87ecdb2063c.png",
       "url": "https://lenta.com/product/shokolad-belyjj-rossiya-80g-718665/",
@@ -2000,7 +2196,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716716",
@@ -2008,7 +2206,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, масло какао, какао тертое, молоко сухое, лецитин соевый, Е476, паста фундука; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/716716/catalog-image/cab0b818-227e-4158-9d6f-e6f09dd53e02.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-rossiya-80g-716716/",
@@ -2020,7 +2218,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716715",
@@ -2040,7 +2240,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716717",
@@ -2048,7 +2250,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, изюм, какао-масло, какао тертое, молоко сухое, фундук, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/716717/catalog-image/80c28986-1b21-43c4-ac47-370c719d7eac.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-s-fundukom-i-izyumom-rossiya-80g-716717/",
@@ -2060,7 +2262,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716959",
@@ -2080,7 +2284,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716958",
@@ -2088,7 +2294,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, фундук цельный, масло какао, какао тертое, молоко сухое, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 80,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/716958/catalog-image/7688a50b-e5da-4168-9ee6-2b0e2d4af5a7.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-s-celnym-fundukom-rossiya-80g-716958/",
@@ -2100,7 +2306,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "882254",
@@ -2120,7 +2328,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "733422",
@@ -2140,7 +2350,9 @@
         "масло ши",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "772860",
@@ -2160,7 +2372,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "769621",
@@ -2180,7 +2394,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716965",
@@ -2188,7 +2404,7 @@
       "type": "Пористый",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, масло какао, какао тертое, молоко сухое, лецитин соевый, Е476, паста фундука; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 72,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/716965/catalog-image/fac9190d-6284-4dbc-b6ea-30865876e51a.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-bubbles-poristyjj-rossiya-72g-716965/",
@@ -2200,7 +2416,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "908401",
@@ -2208,7 +2426,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "сахар, сухое молоко, масло какао, миндаль, какао тертое, лецитин соевый, Е476, ароматизаторы; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 85,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/908401/catalog-image/c6705fc5-39a9-4d8c-8625-505f3a907bb7.png",
       "url": "https://lenta.com/product/shokolad-temnyjj-s-apelsinom-i-vishnejj-rossiya-85g-908401/",
@@ -2220,7 +2438,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "815418",
@@ -2239,7 +2459,9 @@
       "tags": [
         "масло ши"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "733373",
@@ -2247,7 +2469,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "какао тертое, сахар, какао-порошок, масло какао, лецитин соевый, Е476 (75% какао); без пальмы",
+      "composition": "какао 75%; без пальмы, с Е476",
       "weight_g": 75,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/733373/b14fff36-f77f-447a-a016-95e14910287f.png",
       "url": "https://lenta.com/product/shokolad-gorkijj-elitnyjj-75-kakao-rossiya-75g-733373/",
@@ -2260,7 +2482,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "639055",
@@ -2280,7 +2504,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "705206",
@@ -2300,7 +2526,9 @@
         "пальма",
         "без сахара"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "705205",
@@ -2320,7 +2548,9 @@
         "пальма",
         "без сахара"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "747828",
@@ -2340,7 +2570,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "723930",
@@ -2360,7 +2592,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "772872",
@@ -2380,7 +2614,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "5202",
@@ -2399,14 +2635,16 @@
       "tags": [
         "ЭКМ"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "688968",
       "name": "Конфеты КОРКУНОВ Ассорти из молочного шоколада 165г",
       "type": "Наборы и ассорти",
       "sugar_free": false,
-      "tier1": "Хорошо",
+      "tier1": "Норм",
       "composition": "натуральная шоколадная оболочка, в начинке растительный жир; без Е476",
       "weight_g": 165,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/688968/catalog-image/1d278abf-e69e-45ed-b95b-e94926e3ef4b.png",
@@ -2419,7 +2657,9 @@
         "ЭКМ/жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "688917",
@@ -2440,7 +2680,9 @@
         "Е492",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "688969",
@@ -2462,7 +2704,9 @@
         "Е492",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "910404",
@@ -2482,7 +2726,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "709035",
@@ -2502,7 +2748,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "723931",
@@ -2522,7 +2770,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "746459",
@@ -2530,7 +2780,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "какао-тертое, сахар, масло какао, лецитин соевый, Е476 (эфиры полиглицерина); без пальмы",
+      "composition": "какао 70%; без пальмы, с Е476",
       "weight_g": 88,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/746459/catalog-image/cff89727-a442-430a-83de-bd38d1fb966d.png",
       "url": "https://lenta.com/product/shokolad-gorkijj-70-rossiya-88g-746459/",
@@ -2543,7 +2793,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "728635",
@@ -2551,7 +2803,7 @@
       "type": "Молочный",
       "sugar_free": true,
       "tier1": "Хорошо",
-      "composition": "без сахара; мальтит, эритрит, полидекстроза, молоко сухое, масло какао, какао тертое, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 70,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/728635/79401c32-ebf1-4cbe-b8f5-10851d9a96f2.png",
       "url": "https://lenta.com/product/shokolad-delight-molochnyjj-rossiya-70g-728635/",
@@ -2563,7 +2815,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "728634",
@@ -2571,7 +2825,7 @@
       "type": "Молочный",
       "sugar_free": true,
       "tier1": "Хорошо",
-      "composition": "без сахара; мальтит, эритрит, полидекстроза, молоко сухое, масло какао, какао тертое, фундук 3%, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 70,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/728634/0bf72197-ff6a-4b78-83ff-535e7afc3fa8.png",
       "url": "https://lenta.com/product/shokolad-delight-molochnyjj-funduk-rossiya-70g-728634/",
@@ -2583,7 +2837,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "728632",
@@ -2591,7 +2847,7 @@
       "type": "Тёмный",
       "sugar_free": true,
       "tier1": "Хорошо",
-      "composition": "без сахара; какао тертое, мальтит, полидекстроза, масло какао, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 70,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/728632/720a788c-6fdd-40c3-981c-193f41e70946.png",
       "url": "https://lenta.com/product/shokolad-delight-temnyjj-rossiya-70g-728632/",
@@ -2603,7 +2859,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "728633",
@@ -2611,7 +2869,7 @@
       "type": "Тёмный",
       "sugar_free": true,
       "tier1": "Хорошо",
-      "composition": "без сахара; какао тертое, мальтит, полидекстроза, масло какао, апельсин, миндаль, лецитин соевый, Е476; без пальмы",
+      "composition": "без пальмы, с Е476",
       "weight_g": 70,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/728633/ee6e9557-4bc0-4d82-923e-d0cf8917deb2.png",
       "url": "https://lenta.com/product/shokolad-delight-temnyjj-apelsin-i-mindal-rossiya-70g-728633/",
@@ -2623,7 +2881,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "896888",
@@ -2643,7 +2903,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "899977",
@@ -2663,7 +2925,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "899971",
@@ -2683,7 +2947,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "915027",
@@ -2703,7 +2969,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "638225",
@@ -2722,7 +2990,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "725515",
@@ -2741,7 +3011,9 @@
       "tags": [
         "чисто"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "882253",
@@ -2762,7 +3034,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "900638",
@@ -2782,7 +3056,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "747992",
@@ -2802,7 +3078,9 @@
         "пальма",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "856483",
@@ -2821,7 +3099,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748800",
@@ -2841,7 +3121,9 @@
         "пальма",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "284996",
@@ -2862,7 +3144,9 @@
         "ароматизатор",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "106694",
@@ -2883,14 +3167,16 @@
         "ароматизатор",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "117754",
       "name": "Набор конфет FERRERO COLLECTION Ассорти 359,2г",
       "type": "Наборы и ассорти",
       "sugar_free": false,
-      "tier1": "Хорошо",
+      "tier1": "Норм",
       "composition": "ассорти Rocher/Raffaello/Rondnoir; растительный жир в начинках; без Е476",
       "weight_g": 359.2,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/117754/catalog-image/9bca0d95-2340-486f-94d8-d55d10a4eef8.png",
@@ -2903,7 +3189,9 @@
         "ЭКМ/жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "548558",
@@ -2922,7 +3210,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "548559",
@@ -2941,7 +3231,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "1175",
@@ -2961,7 +3253,9 @@
         "пальма",
         "ши"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "724354",
@@ -2981,7 +3275,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "661979",
@@ -3001,7 +3297,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "661980",
@@ -3021,7 +3319,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "725960",
@@ -3041,7 +3341,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "725959",
@@ -3061,7 +3363,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "718664",
@@ -3081,7 +3385,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "733139",
@@ -3101,7 +3407,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "661978",
@@ -3121,7 +3429,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "661981",
@@ -3141,7 +3451,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "661982",
@@ -3161,7 +3473,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "661977",
@@ -3181,7 +3495,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "724332",
@@ -3201,7 +3517,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711663",
@@ -3221,7 +3539,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711582",
@@ -3241,7 +3561,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716657",
@@ -3261,7 +3583,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "711662",
@@ -3281,7 +3605,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "749008",
@@ -3300,7 +3626,9 @@
       "tags": [
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "744816",
@@ -3319,7 +3647,9 @@
       "tags": [
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "749010",
@@ -3338,7 +3668,9 @@
       "tags": [
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "749009",
@@ -3357,7 +3689,9 @@
       "tags": [
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "749011",
@@ -3376,7 +3710,9 @@
       "tags": [
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "884091",
@@ -3395,7 +3731,9 @@
       "tags": [
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892144",
@@ -3403,7 +3741,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "молочный шоколад (какао-масло, какао тертое, лецитин Е322, Е476), начинка кремовая: жир кондитерский (рафинированные дезодорированные растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/892144/catalog-image/aafb5025-a38b-41f4-a89f-fac5238a5570.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-s-nachinkojj-so-vkusom-viski-so-slivkami-belarus-180g-892144/",
@@ -3414,7 +3752,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "851876",
@@ -3422,7 +3762,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/851876/catalog-image/7a8d4f0c-460a-412f-9817-86712b334dc3.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-s-nachinkojj-tryufelnyjj-elit-belarus-180g-851876/",
@@ -3433,7 +3773,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892143",
@@ -3441,7 +3783,7 @@
       "type": "Молочный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/892143/catalog-image/96576f4b-b214-4927-bb31-f5311052aaec.png",
       "url": "https://lenta.com/product/shokolad-molochnyjj-s-nachinkojj-s-solenojj-karamelyu-belarus-180g-892143/",
@@ -3452,7 +3794,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892146",
@@ -3460,7 +3804,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/892146/catalog-image/62f14e40-d420-4a1f-8a8b-a937ba96f919.png",
       "url": "https://lenta.com/product/shokolad-temnyjj-s-vishnejj-i-percem-belarus-180g-892146/",
@@ -3471,7 +3815,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "851835",
@@ -3479,7 +3825,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/851835/catalog-image/ae817824-3a17-49c2-a78a-e8a988d3f6ab.png",
       "url": "https://lenta.com/product/shokolad-s-nachinkojj-vishnevyjj-brauni-belarus-180g-851835/",
@@ -3490,7 +3836,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892140",
@@ -3498,7 +3846,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/892140/catalog-image/93ecc7e6-eaa8-49ae-af7d-b507b16447f5.png",
       "url": "https://lenta.com/product/shokolad-temnyjj-s-nachinkojj-s-pyure-iz-klyukvy-belarus-180g-892140/",
@@ -3509,7 +3857,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892141",
@@ -3517,7 +3867,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "темный шоколад (какао тертое, какао-масло, лецитин соевый, Е476), начинка фруктовая: жир кондитерский (смесь растительных масел, антиокислители: аскорбиновая кислота, Е307)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/892141/catalog-image/2358ff2e-04f9-4fd8-9aa1-97a7e3267927.png",
       "url": "https://lenta.com/product/shokolad-temnyjj-s-nachinkojj-s-pyure-iz-chernojj-smorodiny-belarus-180g-892141/",
@@ -3528,7 +3878,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892142",
@@ -3536,7 +3888,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/892142/catalog-image/487b026a-bbe5-4c90-89fe-54e8382ad420.png",
       "url": "https://lenta.com/product/shokolad-temnyjj-s-nachinkojj-so-vkusom-arbuz-ananas-belarus-180g-892142/",
@@ -3547,7 +3899,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "851889",
@@ -3555,7 +3909,7 @@
       "type": "Тёмный",
       "sugar_free": false,
       "tier1": "Норм",
-      "composition": "пальмовое масло в начинке",
+      "composition": "в шоколаде Е476; в начинке жир кондитерский (растительные масла)",
       "weight_g": 180,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/851889/catalog-image/7bbe1e24-f3ad-4477-926b-d8ced1fc824e.png",
       "url": "https://lenta.com/product/shokolad-s-nachinkojj-tryufelnyjj-elit-belarus-180g-851889/",
@@ -3566,7 +3920,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "577156",
@@ -3586,7 +3942,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "751973",
@@ -3606,7 +3964,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "492718",
@@ -3626,7 +3986,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "577155",
@@ -3646,7 +4008,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "577157",
@@ -3666,7 +4030,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "727266",
@@ -3686,7 +4052,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732095",
@@ -3705,7 +4073,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732096",
@@ -3724,7 +4094,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732094",
@@ -3743,7 +4115,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732247",
@@ -3762,7 +4136,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "763744",
@@ -3782,7 +4158,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "763745",
@@ -3802,7 +4180,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "708552",
@@ -3821,7 +4201,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "349972",
@@ -3841,7 +4223,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716963",
@@ -3861,7 +4245,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716964",
@@ -3881,7 +4267,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "731403",
@@ -3901,7 +4289,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "737529",
@@ -3920,7 +4310,9 @@
       "tags": [
         "добавки"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "622472",
@@ -3939,7 +4331,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "3690",
@@ -3959,7 +4353,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "716960",
@@ -3979,7 +4375,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "885169",
@@ -3998,7 +4396,9 @@
       "tags": [
         "добавки"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "492708",
@@ -4018,7 +4418,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "492705",
@@ -4038,7 +4440,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "887949",
@@ -4057,7 +4461,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "605935",
@@ -4076,7 +4482,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "900563",
@@ -4095,7 +4503,9 @@
       "tags": [
         "добавки"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "907816",
@@ -4114,7 +4524,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "58889",
@@ -4133,7 +4545,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "727604",
@@ -4152,7 +4566,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "439736",
@@ -4171,7 +4587,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "136981",
@@ -4190,7 +4608,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "257469",
@@ -4209,7 +4629,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "898176",
@@ -4228,7 +4650,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "340178",
@@ -4247,7 +4671,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "371230",
@@ -4266,7 +4692,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "740086",
@@ -4285,7 +4713,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "887132",
@@ -4304,7 +4734,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "887131",
@@ -4323,7 +4755,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "721508",
@@ -4342,7 +4776,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "721509",
@@ -4361,7 +4797,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "721331",
@@ -4380,7 +4818,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "709036",
@@ -4399,7 +4839,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895278",
@@ -4419,7 +4861,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "2920",
@@ -4439,7 +4883,9 @@
         "ЭКМ/жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895617",
@@ -4458,7 +4904,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "173357",
@@ -4477,7 +4925,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "904229",
@@ -4497,7 +4947,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "849627",
@@ -4516,7 +4968,9 @@
       "tags": [
         "добавки"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "274818",
@@ -4536,7 +4990,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "356395",
@@ -4555,7 +5011,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "58146",
@@ -4574,7 +5032,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "573623",
@@ -4594,7 +5054,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "504014",
@@ -4614,7 +5076,9 @@
         "ЭКМ/жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "768342",
@@ -4633,7 +5097,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "900417",
@@ -4652,7 +5118,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "172816",
@@ -4672,7 +5140,9 @@
         "ЭКМ/жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "612626",
@@ -4691,7 +5161,9 @@
       "tags": [
         "добавки"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "665226",
@@ -4712,7 +5184,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748577",
@@ -4731,7 +5205,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748576",
@@ -4750,7 +5226,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748575",
@@ -4769,7 +5247,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742622",
@@ -4788,7 +5268,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916141",
@@ -4810,7 +5292,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895850",
@@ -4829,7 +5313,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "538505",
@@ -4848,7 +5334,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "735333",
@@ -4868,7 +5356,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "770070",
@@ -4889,7 +5379,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "349635",
@@ -4908,7 +5400,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "708245",
@@ -4929,7 +5423,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "708528",
@@ -4950,7 +5446,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "727453",
@@ -4969,7 +5467,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "770777",
@@ -4988,7 +5488,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "734996",
@@ -5009,7 +5511,9 @@
         "ЭКМ/жиры",
         "подсластители"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "849948",
@@ -5030,7 +5534,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "720007",
@@ -5049,7 +5555,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "720078",
@@ -5068,7 +5576,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "441322",
@@ -5087,7 +5597,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "740820",
@@ -5107,7 +5619,9 @@
         "пальма",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "740806",
@@ -5127,7 +5641,9 @@
         "пальма",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "441320",
@@ -5146,7 +5662,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "744439",
@@ -5165,7 +5683,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "720003",
@@ -5184,7 +5704,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "720006",
@@ -5203,7 +5725,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "720004",
@@ -5222,7 +5746,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "657835",
@@ -5230,7 +5756,7 @@
       "type": "Наборы и ассорти",
       "sugar_free": false,
       "tier1": "Трэш",
-      "composition": "глазурь на растительных жирах, сахар, сыворотка, кокосовая стружка, соевый лецитин, ароматизаторы",
+      "composition": "глазурь на растительных жирах (аналог Raffaello); состав не проверен",
       "weight_g": 150,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/657835/catalog-image/b1c2131e-d9d1-4deb-ac36-803b86ae199d.png",
       "url": "https://lenta.com/product/konfety-glazirovannye-s-kokos-nach-rossiya-150g-657835/",
@@ -5241,7 +5767,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "691053",
@@ -5260,7 +5788,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "864269",
@@ -5281,7 +5811,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "910718",
@@ -5302,7 +5834,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "7318",
@@ -5322,7 +5856,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "7319",
@@ -5342,7 +5878,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "7317",
@@ -5362,7 +5900,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "7320",
@@ -5382,7 +5922,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "792312",
@@ -5402,7 +5944,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "792434",
@@ -5422,7 +5966,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "792313",
@@ -5442,7 +5988,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "541368",
@@ -5462,7 +6010,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "306336",
@@ -5484,7 +6034,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "433729",
@@ -5505,7 +6057,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "733419",
@@ -5525,7 +6079,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "733418",
@@ -5545,7 +6101,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748643",
@@ -5564,7 +6122,9 @@
       "tags": [
         "пальма"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "749359",
@@ -5584,7 +6144,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "898627",
@@ -5604,7 +6166,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "749360",
@@ -5624,7 +6188,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918900",
@@ -5644,7 +6210,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918902",
@@ -5664,7 +6232,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918898",
@@ -5684,7 +6254,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918899",
@@ -5704,7 +6276,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918901",
@@ -5724,7 +6298,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "746333",
@@ -5743,7 +6319,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "898376",
@@ -5765,7 +6343,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "460429",
@@ -5787,7 +6367,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729655",
@@ -5807,7 +6389,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729598",
@@ -5826,7 +6410,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729599",
@@ -5845,7 +6431,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729467",
@@ -5864,7 +6452,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729600",
@@ -5883,7 +6473,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729605",
@@ -5902,7 +6494,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729601",
@@ -5921,7 +6515,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729606",
@@ -5940,7 +6536,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729603",
@@ -5959,7 +6557,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729602",
@@ -5978,7 +6578,9 @@
       "tags": [
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "618148",
@@ -6000,7 +6602,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "614690",
@@ -6021,7 +6625,9 @@
         "ши",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "770065",
@@ -6041,7 +6647,9 @@
         "пальма",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "18245",
@@ -6061,7 +6669,9 @@
         "пальма",
         "ЭКМ/жиры"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729657",
@@ -6081,7 +6691,9 @@
         "ЭКМ/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "919127",
@@ -6101,7 +6713,9 @@
         "ши",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "862851",
@@ -6122,7 +6736,9 @@
         "пальма",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "529363",
@@ -6142,7 +6758,9 @@
         "пальма/жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742021",
@@ -6161,7 +6779,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742022",
@@ -6180,7 +6800,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "755622",
@@ -6200,7 +6822,9 @@
         "без пальмы",
         "Е492"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "736278",
@@ -6221,7 +6845,9 @@
         "Е476",
         "красители"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "886058",
@@ -6241,7 +6867,9 @@
         "без пальмы",
         "красители"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "136426",
@@ -6261,7 +6889,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "152299",
@@ -6281,7 +6911,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "58043",
@@ -6301,7 +6933,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748469",
@@ -6321,7 +6955,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "365396",
@@ -6341,7 +6977,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "479712",
@@ -6361,7 +6999,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "899414",
@@ -6380,7 +7020,9 @@
       "tags": [
         "растительный жир"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "115",
@@ -6399,7 +7041,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "118",
@@ -6418,7 +7062,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "723535",
@@ -6437,7 +7083,9 @@
       "tags": [
         "ароматизаторы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "599962",
@@ -6456,7 +7104,9 @@
       "tags": [
         "жир спецназначения"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "116",
@@ -6475,7 +7125,9 @@
       "tags": [
         "без пальмы"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "707547",
@@ -6495,7 +7147,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "751640",
@@ -6515,7 +7169,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "697589",
@@ -6534,7 +7190,9 @@
       "tags": [
         "растительный жир"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "685728",
@@ -6554,7 +7212,9 @@
         "ЗМК",
         "пальмоядровое"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "18128",
@@ -6574,7 +7234,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "665585",
@@ -6594,7 +7256,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "900312",
@@ -6613,7 +7277,9 @@
       "tags": [
         "соевый лецитин"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "887694",
@@ -6633,7 +7299,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "739151",
@@ -6653,7 +7321,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "113412",
@@ -6673,7 +7343,9 @@
         "растительный жир",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "115701",
@@ -6693,7 +7365,9 @@
         "растительный жир",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "675821",
@@ -6713,7 +7387,9 @@
         "растительные масла",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918196",
@@ -6732,7 +7408,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "173378",
@@ -6752,7 +7430,9 @@
         "растительный жир",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "772715",
@@ -6771,7 +7451,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "667408",
@@ -6790,7 +7472,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "739507",
@@ -6810,7 +7494,9 @@
         "растительные масла",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "700621",
@@ -6829,7 +7515,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "809723",
@@ -6848,7 +7536,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "728034",
@@ -6868,7 +7558,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "739466",
@@ -6888,7 +7580,9 @@
         "пальма, ши",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "808624",
@@ -6907,7 +7601,9 @@
       "tags": [
         "масла растительные"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "919139",
@@ -6926,7 +7622,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "691844",
@@ -6946,7 +7644,9 @@
         "растительные масла",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "707543",
@@ -6965,7 +7665,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "904303",
@@ -6985,7 +7687,9 @@
         "пальма",
         "жир кондитерский"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742423",
@@ -7005,7 +7709,9 @@
         "масло растительное",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "881937",
@@ -7025,7 +7731,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "887969",
@@ -7044,7 +7752,9 @@
       "tags": [
         "растительные масла"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "714916",
@@ -7064,7 +7774,9 @@
         "растительные масла",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "580825",
@@ -7084,7 +7796,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "73103",
@@ -7104,7 +7818,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "675935",
@@ -7124,7 +7840,9 @@
         "растительный жир",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "46916",
@@ -7144,7 +7862,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "260721",
@@ -7164,7 +7884,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "266605",
@@ -7184,7 +7906,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "73105",
@@ -7204,7 +7928,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "46917",
@@ -7224,7 +7950,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "113556",
@@ -7244,7 +7972,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "443074",
@@ -7264,7 +7994,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "52650",
@@ -7284,7 +8016,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "348314",
@@ -7304,7 +8038,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "725057",
@@ -7324,7 +8060,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "149018",
@@ -7344,7 +8082,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "337726",
@@ -7364,7 +8104,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "567345",
@@ -7384,7 +8126,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "348310",
@@ -7404,7 +8148,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "6636",
@@ -7424,7 +8170,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "690798",
@@ -7444,7 +8192,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "567829",
@@ -7464,7 +8214,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "497904",
@@ -7484,7 +8236,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "675704",
@@ -7504,7 +8258,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "268466",
@@ -7524,7 +8280,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "567344",
@@ -7544,7 +8302,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "434152",
@@ -7564,7 +8324,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "513184",
@@ -7584,7 +8346,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "50748",
@@ -7604,7 +8368,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "71835",
@@ -7624,7 +8390,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "885184",
@@ -7644,7 +8412,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "816013",
@@ -7664,7 +8434,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "892000",
@@ -7684,7 +8456,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "567830",
@@ -7704,7 +8478,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "454949",
@@ -7724,7 +8500,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "703072",
@@ -7744,7 +8522,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "46913",
@@ -7764,7 +8544,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "283549",
@@ -7784,7 +8566,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "736061",
@@ -7804,7 +8588,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "687409",
@@ -7824,7 +8610,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "696869",
@@ -7844,7 +8632,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "466757",
@@ -7864,7 +8654,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "260726",
@@ -7884,7 +8676,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "741906",
@@ -7904,7 +8698,9 @@
         "пальма, ши",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "719525",
@@ -7924,7 +8720,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "746779",
@@ -7944,7 +8742,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "916128",
@@ -7963,7 +8763,9 @@
       "tags": [
         "растительный жир"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "721096",
@@ -7983,7 +8785,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "66073",
@@ -8003,7 +8807,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "904520",
@@ -8023,7 +8829,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "907985",
@@ -8042,7 +8850,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "434151",
@@ -8062,7 +8872,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "886820",
@@ -8082,7 +8894,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "577160",
@@ -8102,7 +8916,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "886819",
@@ -8122,7 +8938,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "55246",
@@ -8142,7 +8960,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "883922",
@@ -8161,7 +8981,9 @@
       "tags": [
         "ЗМК"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "729348",
@@ -8180,7 +9002,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "918375",
@@ -8199,7 +9023,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "913680",
@@ -8218,7 +9044,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "735631",
@@ -8237,7 +9065,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "905041",
@@ -8257,7 +9087,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "350012",
@@ -8277,7 +9109,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "906863",
@@ -8297,7 +9131,9 @@
         "растительные жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "746420",
@@ -8317,7 +9153,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "665672",
@@ -8337,7 +9175,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "911118",
@@ -8357,7 +9197,9 @@
         "растительные жиры",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "555102",
@@ -8377,7 +9219,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "898677",
@@ -8396,7 +9240,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "744741",
@@ -8416,7 +9262,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "547790",
@@ -8436,7 +9284,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "735365",
@@ -8456,7 +9306,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "905039",
@@ -8476,7 +9328,9 @@
         "растительный жир",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "793297",
@@ -8496,7 +9350,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "616589",
@@ -8516,7 +9372,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "577158",
@@ -8536,7 +9394,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "605455",
@@ -8556,7 +9416,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "748584",
@@ -8576,7 +9438,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "906861",
@@ -8595,7 +9459,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "111937",
@@ -8603,7 +9469,7 @@
       "type": "Батончики",
       "sugar_free": false,
       "tier1": "Хорошо",
-      "composition": "молочный шоколад, шоколадная начинка, соевый лецитин, Е476; без пальмы",
+      "composition": "темный шоколад (масло какао, какао-порошок, какао тертое, лецитин, Е476), сгущенное молоко, масло сливочное, пюре яблочное, коньяк; без пальмы",
       "weight_g": 50,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/111937/catalog-image/4f3cb79f-4fa1-42b2-8a01-17843fcd8cbd.png",
       "url": "https://lenta.com/product/shokolad-s-shokoladnojj-nachinkojj-rossiya-50g-111937/",
@@ -8615,7 +9481,9 @@
         "без пальмы",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "902181",
@@ -8635,7 +9503,9 @@
         "пальмовое масло",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "735409",
@@ -8655,7 +9525,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "665673",
@@ -8675,7 +9547,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "686667",
@@ -8695,7 +9569,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "908185",
@@ -8714,7 +9590,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "906860",
@@ -8733,7 +9611,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "699100",
@@ -8753,7 +9633,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "735410",
@@ -8773,7 +9655,9 @@
         "растительный жир",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895613",
@@ -8792,7 +9676,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "263941",
@@ -8812,7 +9698,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "898959",
@@ -8831,7 +9719,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "702774",
@@ -8851,7 +9741,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895614",
@@ -8871,7 +9763,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "882369",
@@ -8891,7 +9785,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "882301",
@@ -8911,7 +9807,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "882350",
@@ -8931,7 +9829,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "695266",
@@ -8951,7 +9851,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "734997",
@@ -8971,7 +9873,9 @@
         "ЗМК",
         "пальмоядровое"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "727446",
@@ -8990,7 +9894,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "302752",
@@ -9009,7 +9915,9 @@
       "tags": [
         "растительный жир"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "899592",
@@ -9029,7 +9937,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742025",
@@ -9049,14 +9959,16 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "439794",
       "name": "Конфеты КОРКУНОВ Ассорти темный и молочный 110г",
       "type": "Наборы и ассорти",
       "sugar_free": false,
-      "tier1": "Хорошо",
+      "tier1": "Норм",
       "composition": "натуральная шоколадная оболочка, в начинке жир специального назначения (пальмовое, пальмоядровое); без Е476",
       "weight_g": 110,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/439794/catalog-image/f8233cbf-a70f-44c2-8ef3-8e510bcf9fa1.png",
@@ -9069,7 +9981,9 @@
         "пальма в начинке",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "627355",
@@ -9089,7 +10003,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895555",
@@ -9108,7 +10024,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "919124",
@@ -9128,7 +10046,9 @@
         "пальма, ши",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "726949",
@@ -9147,7 +10067,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "770606",
@@ -9166,7 +10088,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "392701",
@@ -9185,14 +10109,16 @@
       "tags": [
         "растительный жир"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "550441",
       "name": "Конфеты шоколадные КОРКУНОВ Ореховая коллекция 110г",
       "type": "Наборы и ассорти",
       "sugar_free": false,
-      "tier1": "Хорошо",
+      "tier1": "Норм",
       "composition": "натуральная шоколадная оболочка, в начинке жир специального назначения (пальмовое, пальмоядровое); без Е476",
       "weight_g": 110,
       "photo_url": "https://cdn.api.lenta.com/resample/webp/250x250/photo/550441/catalog-image/3642f049-634b-4f43-9df1-5e0366cecf3e.png",
@@ -9205,7 +10131,9 @@
         "пальма в начинке",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "735294",
@@ -9224,7 +10152,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895849",
@@ -9244,7 +10174,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "899943",
@@ -9264,7 +10196,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "794360",
@@ -9284,7 +10218,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742838",
@@ -9304,7 +10240,9 @@
         "пальмовое масло",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "18090",
@@ -9324,7 +10262,9 @@
         "ЭКМ",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "732083",
@@ -9344,7 +10284,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "742024",
@@ -9364,7 +10306,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "899590",
@@ -9384,7 +10328,9 @@
         "растительный жир",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "734994",
@@ -9404,7 +10350,9 @@
         "ЗМК",
         "пальмоядровое"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "734995",
@@ -9424,7 +10372,9 @@
         "ЗМК",
         "пальмоядровое"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "701371",
@@ -9444,7 +10394,9 @@
         "без пальмы",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "73364",
@@ -9464,7 +10416,9 @@
         "растительные жиры",
         "без Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "736583",
@@ -9484,7 +10438,9 @@
         "ЗМК",
         "пальмоядровое"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "236143",
@@ -9504,7 +10460,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "895554",
@@ -9523,7 +10481,9 @@
       "tags": [
         "пальмовое масло"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "723522",
@@ -9543,7 +10503,9 @@
         "растительный жир",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     },
     {
       "sku": "675383",
@@ -9563,7 +10525,9 @@
         "ЗМК",
         "Е476"
       ],
-      "updated_at": "2026-12-28T15:43:02Z"
+      "updated_at": "2026-12-28T15:43:02Z",
+      "full_composition": "",
+      "in_stock": true
     }
   ]
 }

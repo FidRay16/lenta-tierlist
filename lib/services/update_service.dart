@@ -5,6 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../constants.dart';
+
 class ReleaseInfo {
   final String tag;
   final String version;
@@ -23,12 +25,10 @@ class ReleaseInfo {
 
 /// Автообновление напрямую из GitHub Releases (FidRay16/lenta-tierlist).
 class UpdateService {
-  static const String currentVersion = '0.2.0';
-  static const String repoOwner = 'FidRay16';
-  static const String repoName = 'lenta-tierlist';
+  static const String currentVersion = kAppVersion;
 
   static String get latestReleaseApi =>
-      'https://api.github.com/repos/$repoOwner/$repoName/releases/latest';
+      'https://api.github.com/repos/$kGithubRepoOwner/$kGithubRepoName/releases/latest';
 
   Future<ReleaseInfo?> checkForUpdate() async {
     try {
@@ -42,7 +42,7 @@ class UpdateService {
       final data = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
       final tag = (data['tag_name'] ?? '').toString().trim();
       final remoteVersion = tag.startsWith('v') ? tag.substring(1) : tag;
-      if (!_isNewer(remoteVersion, currentVersion)) return null;
+      if (!isNewerVersion(remoteVersion, currentVersion)) return null;
 
       final assets = (data['assets'] as List<dynamic>? ?? []);
       String? apkUrl;
@@ -51,7 +51,9 @@ class UpdateService {
         if (rawAsset is Map<String, dynamic>) {
           final name = (rawAsset['name'] ?? '').toString().toLowerCase();
           final url = (rawAsset['browser_download_url'] ?? '').toString();
-          if (name.endsWith('.apk') && url.isNotEmpty) apkUrl = url;
+          if (name.endsWith('.apk') && url.isNotEmpty) {
+            apkUrl = url;
+          }
           if (name.endsWith('.zip') && name.contains('windows') && url.isNotEmpty) {
             winZipUrl = url;
           }
@@ -70,9 +72,12 @@ class UpdateService {
     }
   }
 
-  static bool _isNewer(String remote, String local) {
-    final rParts = remote.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-    final lParts = local.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+  /// Сравнивает семантические версии (например, '0.3.1' > '0.3.0').
+  static bool isNewerVersion(String remote, String local) {
+    final cleanRemote = remote.trim().replaceFirst(RegExp(r'^v'), '').split('+').first;
+    final cleanLocal = local.trim().replaceFirst(RegExp(r'^v'), '').split('+').first;
+    final rParts = cleanRemote.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+    final lParts = cleanLocal.split('.').map((e) => int.tryParse(e) ?? 0).toList();
     final maxLen = rParts.length > lParts.length ? rParts.length : lParts.length;
     for (var i = 0; i < maxLen; i++) {
       final r = i < rParts.length ? rParts[i] : 0;
@@ -93,9 +98,9 @@ class UpdateService {
         throw Exception('В релизе ${release.tag} не найден APK-файл для Android.');
       }
       final tmp = await getTemporaryDirectory();
-      final apkPath = '${tmp.path}/lenta_tierlist_${release.version}.apk';
-      await _downloadFile(url, apkPath, onProgress, 'Скачиваю APK...');
-      onProgress(1.0, 'Запускаю установку Android...');
+      final apkPath = '${tmp.path}/lenta-chocolate-android-${release.version}.apk';
+      await _downloadFile(url, apkPath, onProgress, 'Скачивание обновления...');
+      onProgress(1.0, 'Запуск установщика...');
       final result = await OpenFilex.open(
         apkPath,
         type: 'application/vnd.android.package-archive',
@@ -113,19 +118,23 @@ class UpdateService {
       }
       final tmp = await getTemporaryDirectory();
       final zipPath = '${tmp.path}/lenta_tierlist_${release.version}_win.zip';
-      await _downloadFile(url, zipPath, onProgress, 'Скачиваю обновление Windows...');
+      await _downloadFile(url, zipPath, onProgress, 'Скачивание обновления...');
 
-      onProgress(1.0, 'Подготовка перезапуска...');
+      onProgress(1.0, 'Перезапуск...');
       final exePath = Platform.resolvedExecutable;
       final appDir = File(exePath).parent.path;
       final scriptPath = '${tmp.path}/update_lenta_tierlist.ps1';
 
+      // PowerShell-скрипт: ждёт закрытия PID, распаковывает обновление поверх папки
+      // программы (настройки и кэш в AppData не затрагиваются), запускает EXE и удаляет временные файлы.
       final scriptLines = [
-        'param([int]\$TargetPid, [string]\$ZipPath, [string]\$AppDir, [string]\$ExePath)',
-        'while (Get-Process -Id \$TargetPid -ErrorAction SilentlyContinue) { Start-Sleep -Milliseconds 300 }',
-        'Expand-Archive -Path \$ZipPath -DestinationPath \$AppDir -Force',
-        'Start-Process -FilePath \$ExePath',
-        'Remove-Item -Path \$ZipPath -Force -ErrorAction SilentlyContinue',
+        r'param([int]$TargetPid, [string]$ZipPath, [string]$AppDir, [string]$ExePath, [string]$SelfScript)',
+        r'while (Get-Process -Id $TargetPid -ErrorAction SilentlyContinue) { Start-Sleep -Milliseconds 300 }',
+        r'Start-Sleep -Milliseconds 400',
+        r'Expand-Archive -Path $ZipPath -DestinationPath $AppDir -Force',
+        r'Start-Process -FilePath $ExePath -WorkingDirectory $AppDir',
+        r'Remove-Item -Path $ZipPath -Force -ErrorAction SilentlyContinue',
+        r'Remove-Item -Path $SelfScript -Force -ErrorAction SilentlyContinue',
       ];
       await File(scriptPath).writeAsString(scriptLines.join('\r\n'));
 
@@ -133,6 +142,8 @@ class UpdateService {
         'powershell.exe',
         [
           '-NoProfile',
+          '-WindowStyle',
+          'Hidden',
           '-ExecutionPolicy',
           'Bypass',
           '-File',
@@ -145,6 +156,8 @@ class UpdateService {
           appDir,
           '-ExePath',
           exePath,
+          '-SelfScript',
+          scriptPath,
         ],
         mode: ProcessStartMode.detached,
       );

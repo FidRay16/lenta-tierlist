@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../constants.dart';
 import '../models/chocolate_item.dart';
 import '../services/catalog_service.dart';
 import '../services/storage_service.dart';
@@ -45,6 +46,7 @@ class _TierListScreenState extends State<TierListScreen> {
   List<String> _allTypes = [];
   Set<String> _selectedTypes = {};
   SugarFilter _sugarFilter = SugarFilter.all;
+  List<PriceRefreshReport> _refreshHistory = [];
 
   StoreInfo _selectedStore = StoreInfo.defaultBryansk;
   String _catalogSource = '';
@@ -61,6 +63,7 @@ class _TierListScreenState extends State<TierListScreen> {
     final catalog = await _catalogService.loadInitial();
     final overrides = await _storage.loadTier1Overrides();
     final cachedPrices = await _storage.loadPriceCache(store.storeId);
+    final history = await _storage.loadRefreshHistory();
 
     final merged = catalog.items.map((item) {
       var updated = item;
@@ -74,6 +77,9 @@ class _TierListScreenState extends State<TierListScreen> {
           priceReg: snap.priceReg > 0 ? snap.priceReg : updated.priceReg,
           priceLast: snap.effectivePrice > 0 ? snap.effectivePrice : updated.priceLast,
           inStock: snap.inStock,
+          fullComposition: snap.fullComposition.isNotEmpty
+              ? snap.fullComposition
+              : updated.fullComposition,
           updatedAt: snap.updatedAt,
         );
       }
@@ -88,11 +94,11 @@ class _TierListScreenState extends State<TierListScreen> {
       _allItems = merged;
       _allTypes = types;
       _selectedTypes = types.toSet();
+      _refreshHistory = history;
       _catalogSource = '${catalog.sourceLabel} · ${catalog.items.length} SKU';
       _loading = false;
     });
 
-    // Тихая проверка обновлений при запуске
     _checkUpdates(silent: true);
   }
 
@@ -136,17 +142,58 @@ class _TierListScreenState extends State<TierListScreen> {
     );
     if (result == null || result.isEmpty) return;
 
+    // Считаем журнал изменений цен до перезаписи
+    final changes = <PriceChangeItem>[];
+    var unchanged = 0;
+    var outOfStock = 0;
+
+    final bySku = {for (final it in _allItems) it.sku: it};
+    result.forEach((sku, snap) {
+      final oldItem = bySku[sku];
+      if (oldItem == null) return;
+      if (!snap.inStock) outOfStock++;
+      final oldPrice = oldItem.effectivePrice;
+      final newPrice = snap.effectivePrice > 0 ? snap.effectivePrice : oldPrice;
+      final priceChanged = (newPrice - oldPrice).abs() >= 0.01;
+      final stockChanged = oldItem.inStock != snap.inStock;
+      if (priceChanged || stockChanged) {
+        final newT2 = TierCalculator.calculateTier2(
+          tier1: oldItem.tier1,
+          priceRub: newPrice,
+          weightG: oldItem.weightG,
+        );
+        changes.add(PriceChangeItem(
+          sku: sku,
+          name: oldItem.name,
+          oldPrice: oldPrice,
+          newPrice: newPrice,
+          newTier2: newT2,
+          inStock: snap.inStock,
+        ));
+      } else {
+        unchanged++;
+      }
+    });
+
+    final report = PriceRefreshReport(
+      timestampIso: DateTime.now().toUtc().toIso8601String(),
+      storeLabel: _selectedStore.displayLabel,
+      updatedCount: changes.length,
+      unchangedCount: unchanged,
+      outOfStockCount: outOfStock,
+      changes: changes,
+    );
+
     final existing = await _storage.loadPriceCache(_selectedStore.storeId);
     existing.addAll(result);
     await _storage.savePriceCache(_selectedStore.storeId, existing);
+    await _storage.prependRefreshReport(report);
     await _bootstrap();
 
     if (!mounted) return;
-    setState(() {
-      _statusText = 'Обновлено цен из WebView: ${result.length} SKU.';
-    });
+    _showChangelogDialog(report);
 
-    // Если настроен URL Google Apps Script, мягко отправляем обновление
+    // Опциональная тихая отправка в Google Таблицу, если пользователь сам указал URL
     final gasUrl = await _storage.loadGasSyncUrl();
     if (gasUrl.isNotEmpty) {
       final syncRes = await _syncService.pushPricesToSheet(
@@ -159,15 +206,94 @@ class _TierListScreenState extends State<TierListScreen> {
     }
   }
 
+  void _showChangelogDialog([PriceRefreshReport? latest]) {
+    final report = latest ?? (_refreshHistory.isNotEmpty ? _refreshHistory.first : null);
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Журнал изменений цен'),
+        content: SizedBox(
+          width: 480,
+          child: report == null
+              ? const Text('Обновлений цен ещё не было. Нажмите «Обновить цены», чтобы увидеть статистику изменений.')
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${report.shortTimestamp} · ${report.storeLabel}',
+                      style: const TextStyle(fontSize: 12, color: Color(0xFF98A2B3)),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        Chip(label: Text('Изменилось: ${report.updatedCount}')),
+                        Chip(label: Text('Без изменений: ${report.unchangedCount}')),
+                        Chip(label: Text('Нет в наличии: ${report.outOfStockCount}')),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    if (report.changes.isEmpty)
+                      const Text(
+                        'Ни одна цена не изменилась.',
+                        style: TextStyle(fontSize: 13, color: Color(0xFFD0D5DD)),
+                      )
+                    else
+                      Flexible(
+                        child: ListView.separated(
+                          shrinkWrap: true,
+                          itemCount: report.changes.length,
+                          separatorBuilder: (_, __) => const Divider(height: 10),
+                          itemBuilder: (_, idx) {
+                            final c = report.changes[idx];
+                            final up = c.diffRub > 0;
+                            final color = !c.inStock
+                                ? const Color(0xFFEF4444)
+                                : (up ? const Color(0xFFEF4444) : const Color(0xFF22C55E));
+                            final sign = c.diffRub > 0 ? '+' : '';
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  c.name,
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${c.oldPrice.toStringAsFixed(0)} → ${c.newPrice.toStringAsFixed(0)} ₽ '
+                                  '($sign${c.diffRub.toStringAsFixed(0)} ₽, $sign${c.diffPct.toStringAsFixed(1)}%) '
+                                  '· Т2: ${c.newTier2}${c.inStock ? "" : " · Нет в наличии"}',
+                                  style: TextStyle(fontSize: 12, color: color),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Закрыть'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _checkUpdates({bool silent = false}) async {
     if (!silent) {
-      setState(() => _statusText = 'Проверяю обновления на GitHub Releases...');
+      setState(() => _statusText = 'Проверка обновлений...');
     }
     final release = await _updateService.checkForUpdate();
     if (!mounted) return;
     if (release == null) {
       if (!silent) {
-        setState(() => _statusText = 'У вас установлена актуальная версия v${UpdateService.currentVersion}.');
+        setState(() => _statusText = 'Установлена актуальная версия v$kAppVersion.');
       }
       return;
     }
@@ -175,7 +301,7 @@ class _TierListScreenState extends State<TierListScreen> {
     final shouldUpdate = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Доступна новая версия ${release.tag}'),
+        title: Text('Доступна версия ${release.tag}'),
         content: SingleChildScrollView(
           child: Text(release.notes),
         ),
@@ -195,7 +321,7 @@ class _TierListScreenState extends State<TierListScreen> {
     if (shouldUpdate != true || !mounted) return;
 
     double progress = 0.0;
-    String status = 'Подготовка загрузки...';
+    String status = 'Скачивание обновления...';
     StateSetter? setModalState;
 
     showDialog<void>(
@@ -238,7 +364,7 @@ class _TierListScreenState extends State<TierListScreen> {
     }
   }
 
-  Future<void> _showSyncDialog() async {
+  Future<void> _showSettingsDialog() async {
     final currentGas = await _storage.loadGasSyncUrl();
     final currentCatalog = await _storage.loadRemoteCatalogUrl();
     final gasCtrl = TextEditingController(text: currentGas);
@@ -248,27 +374,37 @@ class _TierListScreenState extends State<TierListScreen> {
     final action = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Синхронизация'),
+        title: const Text('Настройки'),
         content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: gasCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'URL Google Apps Script (отправка цен)',
-                  hintText: 'https://script.google.com/macros/s/.../exec',
+          child: SizedBox(
+            width: 440,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Это необязательно: приложение работает само по себе. '
+                  'Ссылки нужны только если вы хотите синхронизировать цены с Google Таблицей.',
+                  style: TextStyle(fontSize: 12, color: Color(0xFF98A2B3)),
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: catCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'URL базы JSON (чтение Тир 1 / новинок)',
-                  hintText: 'https://raw.githubusercontent.com/.../catalog_v1.json',
+                const SizedBox(height: 14),
+                TextField(
+                  controller: gasCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'URL Google Apps Script (отправка цен)',
+                    hintText: 'https://script.google.com/macros/s/.../exec',
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 12),
+                TextField(
+                  controller: catCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'URL базы JSON (свежие оценки Тир 1)',
+                    hintText: 'https://raw.githubusercontent.com/.../catalog_v1.json',
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         actions: [
@@ -278,10 +414,10 @@ class _TierListScreenState extends State<TierListScreen> {
           ),
           OutlinedButton(
             onPressed: () => Navigator.pop(ctx, 'pull'),
-            child: const Text('Обновить базу'),
+            child: const Text('Загрузить базу'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, 'save_push'),
+            onPressed: () => Navigator.pop(ctx, 'save'),
             child: const Text('Сохранить'),
           ),
         ],
@@ -294,7 +430,7 @@ class _TierListScreenState extends State<TierListScreen> {
     await _storage.saveRemoteCatalogUrl(catCtrl.text.trim());
 
     if (action == 'pull' && catCtrl.text.trim().isNotEmpty) {
-      setState(() => _statusText = 'Загружаю свежую базу...');
+      setState(() => _statusText = 'Загрузка базы...');
       try {
         await _catalogService.fetchFromUrl(catCtrl.text.trim());
         await _bootstrap();
@@ -304,9 +440,9 @@ class _TierListScreenState extends State<TierListScreen> {
         if (!mounted) return;
         setState(() => _statusText = 'Ошибка загрузки базы: $e');
       }
-    } else if (action == 'save_push') {
+    } else if (action == 'save') {
       if (!mounted) return;
-      setState(() => _statusText = 'Настройки синхронизации сохранены.');
+      setState(() => _statusText = 'Настройки сохранены.');
     }
   }
 
@@ -321,6 +457,10 @@ class _TierListScreenState extends State<TierListScreen> {
       priceRub: item.effectivePrice,
       weightG: item.weightG,
     );
+    final rawCompText = item.fullComposition.trim().isNotEmpty
+        ? item.fullComposition.trim()
+        : 'Полный текст состава ещё не загружен с карточки товара';
+
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -361,10 +501,76 @@ class _TierListScreenState extends State<TierListScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              Text(
-                'Состав: ${item.composition.isEmpty ? "не указан" : item.composition}',
-                style: const TextStyle(fontSize: 13, color: Color(0xFFD0D5DD)),
+              const SizedBox(height: 12),
+              // Блок 1: Полный состав (с сайта lenta.com)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1D212B),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: const Color(0xFF2A303E)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Полный состав (с сайта lenta.com)',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF98A2B3)),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      rawCompText,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: item.fullComposition.trim().isNotEmpty
+                            ? const Color(0xFFE4E7EC)
+                            : const Color(0xFF98A2B3),
+                        fontStyle: item.fullComposition.trim().isNotEmpty
+                            ? FontStyle.normal
+                            : FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              // Блок 2: Наш разбор / почему такой тир
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1D212B),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: const Color(0xFF2A303E)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Наш разбор / почему такой тир',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF22C55E)),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.composition.isEmpty ? 'Нет комментария' : item.composition,
+                      style: const TextStyle(fontSize: 13, color: Color(0xFFE4E7EC)),
+                    ),
+                    if (item.tags.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: item.tags
+                            .map((t) => Chip(
+                                  visualDensity: VisualDensity.compact,
+                                  label: Text(t, style: const TextStyle(fontSize: 11)),
+                                ))
+                            .toList(),
+                      ),
+                    ],
+                  ],
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -409,6 +615,10 @@ class _TierListScreenState extends State<TierListScreen> {
 
     final visible = _filteredItems;
     final allSelected = _selectedTypes.length == _allTypes.length;
+    final latestReport = _refreshHistory.isNotEmpty ? _refreshHistory.first : null;
+    final lastUpdatedLine = latestReport != null
+        ? 'Обновлено: ${latestReport.shortTimestamp} · изм. ${latestReport.updatedCount}'
+        : _catalogSource;
 
     final Map<String, List<ChocolateItem>> grouped = {
       for (final tier in TierCalculator.order) tier: [],
@@ -449,7 +659,7 @@ class _TierListScreenState extends State<TierListScreen> {
                             ),
                             const SizedBox(width: 8),
                             const Text(
-                              'v${UpdateService.currentVersion}',
+                              'v$kAppVersion',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Color(0xFF98A2B3),
@@ -473,7 +683,7 @@ class _TierListScreenState extends State<TierListScreen> {
                   ),
                   if (_headerExpanded) ...[
                     Text(
-                      '$_catalogSource · Магазин: ${_selectedStore.displayLabel}',
+                      '$lastUpdatedLine · Магазин: ${_selectedStore.displayLabel}',
                       style: const TextStyle(fontSize: 11, color: Color(0xFF98A2B3)),
                     ),
                     const SizedBox(height: 8),
@@ -524,14 +734,19 @@ class _TierListScreenState extends State<TierListScreen> {
                           label: const Text('Обновить цены'),
                         ),
                         OutlinedButton.icon(
-                          onPressed: _showSyncDialog,
-                          icon: const Icon(Icons.sync, size: 16),
-                          label: const Text('Синхронизация'),
+                          onPressed: () => _showChangelogDialog(),
+                          icon: const Icon(Icons.history, size: 16),
+                          label: const Text('Журнал цен'),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => _checkUpdates(silent: false),
                           icon: const Icon(Icons.system_update, size: 16),
-                          label: const Text('Проверить обновление'),
+                          label: const Text('Обновления'),
+                        ),
+                        IconButton(
+                          tooltip: 'Настройки',
+                          onPressed: _showSettingsDialog,
+                          icon: const Icon(Icons.settings, size: 20),
                         ),
                       ],
                     ),

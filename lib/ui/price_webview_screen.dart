@@ -9,8 +9,8 @@ import 'package:webview_flutter_windows/webview_flutter_windows.dart' as ww;
 import '../models/chocolate_item.dart';
 import '../services/lenta_js_collector.dart';
 
-/// Встроенный мини-браузер (Android WebView / Windows WebView2) для обновления
-/// цен прямо внутри открытой сессии lenta.com (после прохождения QRATOR/капчи).
+/// Встроенный мини-браузер (Android WebView / Windows WebView2) для быстрого
+/// пакетного обновления цен внутри открытой сессии lenta.com.
 class PriceWebViewScreen extends StatefulWidget {
   final StoreInfo store;
   final List<ChocolateItem> items;
@@ -37,7 +37,8 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
   int _ok = 0;
   int _oos = 0;
   int _errs = 0;
-  String _status = 'Откройте lenta.com, дождитесь загрузки магазина (при необходимости пройдите капчу) и нажмите «Запустить сбор цен».';
+  String _status =
+      'Дождитесь загрузки lenta.com (при появлении капчи нажмите её один раз) и запустите обновление цен.';
 
   final Map<String, PriceSnapshot> _collected = {};
 
@@ -52,6 +53,13 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
       if (Platform.isAndroid) {
         final ctrl = wf.WebViewController()
           ..setJavaScriptMode(wf.JavaScriptMode.unrestricted)
+          ..setNavigationDelegate(
+            wf.NavigationDelegate(
+              onPageFinished: (_) {
+                _androidCtrl?.runJavaScript(LentaJsCollector.suppressGeolocationScript);
+              },
+            ),
+          )
           ..addJavaScriptChannel(
             'LentaBridge',
             onMessageReceived: (msg) => _handleJsMessage(msg.message),
@@ -66,6 +74,9 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
         }
         final ctrl = ww.WebviewController();
         await ctrl.initialize();
+        await ctrl.addScriptToExecuteOnDocumentCreated(
+          LentaJsCollector.suppressGeolocationScript,
+        );
         _winMsgSub = ctrl.webMessage.listen((msg) => _handleJsMessage(msg));
         await ctrl.loadUrl('https://lenta.com/');
         if (!mounted) return;
@@ -74,11 +85,11 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
           _winReady = true;
         });
       } else {
-        setState(() => _initError = 'Встроенный WebView поддерживается на Android и Windows.');
+        setState(() => _initError = 'Встроенный браузер поддерживается на Android и Windows.');
       }
     } catch (e) {
       if (!mounted) return;
-      setState(() => _initError = 'Ошибка запуска WebView: $e');
+      setState(() => _initError = 'Ошибка запуска браузера: $e');
     }
   }
 
@@ -106,17 +117,17 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
       final inStock = msg['in_stock'] as bool? ?? true;
       final card = (msg['price_card'] as num?)?.toDouble() ?? 0.0;
       final reg = (msg['price_reg'] as num?)?.toDouble() ?? 0.0;
-      // Не затираем старую цену нулями, если товар временно пропал из наличия
+      final fullComp = (msg['full_comp'] ?? '').toString();
+
       final prev = widget.items.firstWhere(
         (e) => e.sku == sku,
         orElse: () => widget.items.first,
       );
-      final finalCard = card > 0 ? card : prev.priceCard;
-      final finalReg = reg > 0 ? reg : prev.priceReg;
       _collected[sku] = PriceSnapshot(
-        priceCard: finalCard,
-        priceReg: finalReg,
+        priceCard: card > 0 ? card : prev.priceCard,
+        priceReg: reg > 0 ? reg : prev.priceReg,
         inStock: inStock,
+        fullComposition: fullComp.isNotEmpty ? fullComp : prev.fullComposition,
         updatedAt: nowIso,
       );
     } else if (type == 'progress') {
@@ -125,7 +136,8 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
         _ok = (msg['ok'] as num?)?.toInt() ?? _ok;
         _oos = (msg['oos'] as num?)?.toInt() ?? _oos;
         _errs = (msg['errs'] as num?)?.toInt() ?? _errs;
-        _status = 'Сбор цен: $_done/${widget.items.length} · обновлено: $_ok · нет в наличии: $_oos · ошибок: $_errs';
+        _status =
+            'Проверка цен: $_done/${widget.items.length} · найдено: $_ok · нет в наличии: $_oos · ошибок: $_errs';
       });
     } else if (type == 'done' || type == 'cancelled') {
       setState(() {
@@ -135,8 +147,8 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
         _oos = (msg['oos'] as num?)?.toInt() ?? _oos;
         _errs = (msg['errs'] as num?)?.toInt() ?? _errs;
         _status = type == 'done'
-            ? 'Готово! Обновлено: $_ok · нет в наличии: $_oos · ошибок: $_errs'
-            : 'Остановлено пользователем. Сохранено записей: ${_collected.length}';
+            ? 'Готово! Найдено: $_ok · нет в наличии: $_oos · ошибок: $_errs. Нажмите «Применить».'
+            : 'Остановлено. Собрано записей: ${_collected.length}';
       });
     }
   }
@@ -150,13 +162,14 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
       _oos = 0;
       _errs = 0;
       _collected.clear();
-      _status = 'Запускаю сбор цен для магазина ${widget.store.storeId}...';
+      _status = 'Ускоренный сбор цен (6 потоков) для магазина ${widget.store.storeId}...';
     });
 
     final js = LentaJsCollector.buildCollectorScript(
       storeId: widget.store.storeId,
       items: widget.items,
       isWindowsBridge: Platform.isWindows,
+      concurrency: 6,
     );
 
     if (Platform.isAndroid && _androidCtrl != null) {
@@ -190,8 +203,9 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF171A21),
         title: Text(
-          'Обновление цен · ${widget.store.city} (${widget.store.storeId})',
-          style: const TextStyle(fontSize: 15),
+          'Цены · ${widget.store.city}, ${widget.store.address} (${widget.store.storeId})',
+          style: const TextStyle(fontSize: 14),
+          overflow: TextOverflow.ellipsis,
         ),
         actions: [
           if (_collected.isNotEmpty)
@@ -199,7 +213,7 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
               onPressed: () => Navigator.pop(context, _collected),
               icon: const Icon(Icons.check, color: Color(0xFF22C55E)),
               label: Text(
-                'Сохранить (${_collected.length})',
+                'Применить (${_collected.length})',
                 style: const TextStyle(color: Color(0xFF22C55E)),
               ),
             ),
@@ -274,7 +288,16 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
       return wf.WebViewWidget(controller: _androidCtrl!);
     }
     if (Platform.isWindows && _winCtrl != null && _winReady) {
-      return ww.Webview(_winCtrl!);
+      return ww.Webview(
+        _winCtrl!,
+        permissionRequested: (url, kind, isUserInitiated) async {
+          // Автоматически подавляем всплывающее окно геолокации
+          if (kind == ww.WebviewPermissionKind.geolocation) {
+            return ww.WebviewPermissionDecision.deny;
+          }
+          return ww.WebviewPermissionDecision.none;
+        },
+      );
     }
     return const Center(child: CircularProgressIndicator());
   }
