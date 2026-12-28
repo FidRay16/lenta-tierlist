@@ -21,10 +21,21 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - name: Generate platform folders if missing
+      - name: Generate Android platform if missing
         run: |
           if [ ! -d "android" ]; then
-            flutter create . --platforms=android
+            flutter create . --platforms=android --org com.fidray.lenta
+          fi
+      - name: Ensure Android permissions for WebView & APK self-update
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            if ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
+              sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$MANIFEST"
+            fi
+            if ! grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST"; then
+              sed -i 's|<application|<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n    <application|' "$MANIFEST"
+            fi
           fi
       - run: flutter pub get
       - run: flutter test test/tier_calculator_test.dart
@@ -41,11 +52,11 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - name: Generate platform folders if missing
+      - name: Generate Windows platform if missing
         shell: bash
         run: |
           if [ ! -d "windows" ]; then
-            flutter create . --platforms=windows
+            flutter create . --platforms=windows --org com.fidray.lenta
           fi
       - run: flutter pub get
       - run: flutter test test/tier_calculator_test.dart
@@ -68,6 +79,7 @@ jobs:
           path: artifacts
       - uses: softprops/action-gh-release@v2
         with:
+          generate_release_notes: true
           files: |
             artifacts/lenta-chocolate-android-apk/app-release.apk
             artifacts/lenta-chocolate-windows-exe/lenta-chocolate-windows-x64.zip
