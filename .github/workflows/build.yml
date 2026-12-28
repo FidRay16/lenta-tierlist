@@ -23,9 +23,17 @@ jobs:
           channel: stable
       - name: Generate Android platform if missing
         run: |
-          if [ ! -d "android" ]; then
+          if [ ! -f "android/app/build.gradle" ] && [ ! -f "android/app/build.gradle.kts" ]; then
             flutter create . --platforms=android --org com.fidray.lenta
           fi
+      - name: Apply custom Android app icons
+        run: |
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            if [ -f "branding/mipmap-${density}_ic_launcher.png" ]; then
+              mkdir -p "android/app/src/main/res/mipmap-${density}"
+              cp "branding/mipmap-${density}_ic_launcher.png" "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
+            fi
+          done
       - name: Ensure Android permissions for WebView & APK self-update
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
@@ -38,12 +46,16 @@ jobs:
             fi
           fi
       - run: flutter pub get
-      - run: flutter test test/tier_calculator_test.dart
+      - run: flutter test test/tier_calculator_test.dart test/version_and_changelog_test.dart
       - run: flutter build apk --release
+      - name: Rename APK asset
+        run: |
+          mkdir -p dist_android
+          cp build/app/outputs/flutter-apk/app-release.apk "dist_android/lenta-chocolate-android-${{ github.ref_name }}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: lenta-chocolate-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: dist_android/lenta-chocolate-android-*.apk
 
   build-windows:
     runs-on: windows-latest
@@ -55,11 +67,18 @@ jobs:
       - name: Generate Windows platform if missing
         shell: bash
         run: |
-          if [ ! -d "windows" ]; then
+          if [ ! -f "windows/CMakeLists.txt" ]; then
             flutter create . --platforms=windows --org com.fidray.lenta
           fi
+      - name: Apply custom Windows app icon
+        shell: bash
+        run: |
+          if [ -f "branding/app_icon.ico" ]; then
+            mkdir -p windows/runner/resources
+            cp branding/app_icon.ico windows/runner/resources/app_icon.ico
+          fi
       - run: flutter pub get
-      - run: flutter test test/tier_calculator_test.dart
+      - run: flutter test test/tier_calculator_test.dart test/version_and_changelog_test.dart
       - run: flutter build windows --release
       - name: Zip Windows release
         shell: pwsh
@@ -81,5 +100,5 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            artifacts/lenta-chocolate-android-apk/app-release.apk
+            artifacts/lenta-chocolate-android-apk/lenta-chocolate-android-*.apk
             artifacts/lenta-chocolate-windows-exe/lenta-chocolate-windows-x64.zip
