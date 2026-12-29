@@ -370,9 +370,9 @@ async function loadCatalog() {
     ITEMS = rawItems.map(normalizeItem).filter(it => it.name.length > 0);
     updatedAt = String(data.updated_at || data.updatedAt || '').trim();
     document.getElementById('page-title').textContent = `Тир-лист шоколада lenta.com (${ITEMS.length} SKU)`;
-    if (updatedAt) {
-      document.getElementById('page-subtitle').textContent = `Обновлено: ${updatedAt} · сортировка: второй критерий (Отлично → Трэш), затем по ₽/г`;
-    }
+    document.getElementById('page-subtitle').textContent = updatedAt
+      ? `База обновлена: ${updatedAt} · сортировка: второй критерий (Отлично → Трэш), затем по ₽/г`
+      : 'База ещё не обновлялась · сортировка: второй критерий (Отлично → Трэш), затем по ₽/г';
     render();
     measureHeaderOffset();
   } catch (err) {
