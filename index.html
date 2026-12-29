@@ -1,555 +1,347 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Тир-лист шоколада</title>
-  <style>
-    :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --card: #1d212b;
-      --border: #2a303e;
-      --text: #e4e7ec;
-      --muted: #98a2b3;
-      --green: #22c55e;
-      --lime: #84cc16;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --blue: #60a5fa;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 12px;
-      line-height: 1.35;
-    }
-    .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .title {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 12px;
-    }
-    .seg {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
-      background: var(--card);
-    }
-    .seg button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .15s, color .15s;
-    }
-    .seg button.active {
-      background: #1f3a2e;
-      color: #fff;
-    }
-    input[type="search"] {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 13px;
-      min-width: 220px;
-      flex: 1 1 220px;
-      max-width: 360px;
-      outline: none;
-    }
-    input[type="search"]:focus { border-color: var(--green); }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      align-items: center;
-    }
-    .chip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #d0d5dd;
-      border-radius: 16px;
-      padding: 5px 11px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all .14s;
-    }
-    .chip:hover { border-color: #4b5563; }
-    .chip.active {
-      background: #1f3a2e;
-      border-color: var(--green);
-      color: #fff;
-      font-weight: 600;
-    }
-    .chip.util {
-      background: #232836;
-      color: #cbd5e1;
-    }
-    .state-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 12px;
-      border: 3px solid var(--border);
-      border-top-color: var(--green);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .retry-btn {
-      margin-top: 12px;
-      background: #1f3a2e;
-      border: 1px solid var(--green);
-      color: #fff;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tier {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 12px;
-      display: flex;
-      overflow: hidden;
-    }
-    .tier-bar {
-      width: 6px;
-      flex-shrink: 0;
-    }
-    .tier-body {
-      padding: 12px;
-      flex: 1;
-      min-width: 0;
-    }
-    .tier-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 9px;
-    }
-    .item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .15s, transform .12s;
-    }
-    .item:hover {
-      border-color: #4b5563;
-      transform: translateY(-1px);
-    }
-    .item.oos { opacity: 0.62; }
-    .img-wrap {
-      height: 98px;
-      background: #0f1115;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .img-ph {
-      font-size: 11px;
-      color: #667085;
-      text-align: center;
-      padding: 0 6px;
-    }
-    .name {
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.5em;
-    }
-    .price-row {
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .old-price {
-      color: var(--muted);
-      text-decoration: line-through;
-      font-weight: 400;
-      margin-right: 4px;
-    }
-    .diff {
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .diff.up { color: var(--red); }
-    .diff.down { color: var(--green); }
-    .sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 2px;
-    }
-    .badge {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: #252b3b;
-      color: #cbd5e1;
-    }
-    .badge.store {
-      background: #1d2c42;
-      color: var(--blue);
-    }
-    .badge.oos {
-      background: #3f1d1d;
-      color: var(--red);
-    }
-    .empty {
-      font-size: 12.5px;
-      color: var(--muted);
-      padding: 4px 0;
-    }
-    @media (max-width: 520px) {
-      body { padding: 8px; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-      .img-wrap { height: 86px; }
-      .title { font-size: 17px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">
-    <div class="head">
-      <div class="title" id="mainTitle">Тир-лист шоколада</div>
-      <div class="meta" id="metaLine">Загрузка данных...</div>
-    </div>
-    <div class="controls">
-      <div class="seg" role="tablist">
-        <button id="btnT1" class="active" type="button" onclick="setMode(false)">Тир 1: Качество</button>
-        <button id="btnT2" type="button" onclick="setMode(true)">Тир 2: Выгода</button>
-      </div>
-      <input type="search" id="searchInput" placeholder="Поиск по названию..." oninput="render()">
-    </div>
-    <div class="chips" id="typeChips"></div>
-    <div class="chips" id="sugarChips">
-      <span class="meta">Сахар:</span>
-      <button class="chip active" type="button" data-sugar="all" onclick="setSugar('all')">Все</button>
-      <button class="chip" type="button" data-sugar="with" onclick="setSugar('with')">С сахаром</button>
-      <button class="chip" type="button" data-sugar="free" onclick="setSugar('free')">Без сахара</button>
-    </div>
-  </div>
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Тир-лист шоколада lenta.com (482 SKU)</title><style>:root{--bg:#0f1115;--panel:#171a21;--card:#1d212b;--border:#2a303e;--text:#eef1f6;--muted:#98a2b3;--green:#22c55e;--green-bg:#16a34a;--lime:#84cc16;--lime-bg:#65a30d;--yellow:#f59e0b;--yellow-bg:#d97706;--red:#ef4444;--red-bg:#dc2626;--hdr-space:86px} *{box-sizing:border-box;margin:0;padding:0} body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35;padding-bottom:32px;overflow-anchor:none} header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(15,17,21,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:8px 14px;transform:translateY(0);opacity:1;pointer-events:auto;transition:transform 0.2s ease,opacity 0.18s ease;will-change:transform,opacity} header.is-hidden{transform:translateY(-105%);opacity:0;pointer-events:none} .mini-bar{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;background:rgba(15,17,21,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);border-left:5px solid var(--green);transform:translateY(-105%);opacity:0;pointer-events:none;transition:transform 0.2s ease,opacity 0.18s ease,border-left-color 0.2s ease;will-change:transform,opacity} .mini-bar.is-visible{transform:translateY(0);opacity:1;pointer-events:auto} .top-row{max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px} h1{font-size:16px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .subtitle{font-size:11px;color:var(--muted);margin-top:1px} .bar-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .tabs{display:flex;gap:4px;background:var(--panel);padding:3px;border-radius:9px;border:1px solid var(--border)} .tab-btn{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all 0.15s ease;white-space:nowrap} .tab-btn.active{background:#f59e0b;color:#111318} .icon-btn{border:1px solid var(--border);background:var(--panel);color:#e2e8f0;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px} .icon-btn:hover{border-color:#60a5fa} .icon-btn.active{background:#273043;border-color:#60a5fa} .drawer{max-width:1480px;margin:8px auto 0;display:flex;flex-direction:column;gap:8px} .drawer.collapsed{display:none} .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11.5px;color:#d0d5dd;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 10px} .legend.collapsed{display:none} .legend span{display:inline-flex;align-items:center;gap:5px} .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0} .dot.g{background:#22c55e} .dot.y{background:#f59e0b} .dot.r{background:#ef4444} .controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px} .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--panel);color:#98a2b3;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;cursor:pointer;transition:all 0.12s;user-select:none}.chip .chk{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:3px;border:1.5px solid #667085;font-size:9px;line-height:1;color:transparent;flex-shrink:0;transition:all 0.12s}.chip.active{background:#232938;color:var(--text);border-color:#475467}.chip.active .chk{background:#22c55e;border-color:#22c55e;color:#08120a}.chip-all.active{background:var(--text);color:#111318;border-color:var(--text)}.chip-all.active .chk{background:#111318;border-color:#111318;color:#fff}.filter-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.filter-lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-right:2px}.filter-sep{width:1px;height:18px;background:var(--border);margin:0 4px}.chip-sugar.active .chk{background:#38bdf8;border-color:#38bdf8;color:#06131c} .search{flex:1 1 180px;max-width:300px;background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 10px;font-size:12.5px;outline:none} .search:focus{border-color:#f59e0b} .counter{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap} .mini-tier{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text)} .mini-dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0;transition:background 0.2s ease} .mini-count{font-size:11px;font-weight:600;color:var(--muted);background:rgba(255,255,255,0.08);padding:1px 7px;border-radius:999px} .mini-expand{border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:7px;cursor:pointer;white-space:nowrap} .mini-expand:hover{border-color:#f59e0b} main{max-width:1480px;margin:0 auto;padding:var(--hdr-space) 14px 0;display:flex;flex-direction:column;gap:12px} .tier-row{display:grid;grid-template-columns:110px 1fr;border:1px solid var(--border);border-left:6px solid var(--green);border-radius:10px;background:var(--panel);overflow:clip} .t-great{border-left-color:var(--green);box-shadow:inset 10px 0 18px -12px rgba(34,197,94,0.35)} .t-good{border-left-color:var(--lime);box-shadow:inset 10px 0 18px -12px rgba(132,204,22,0.35)} .t-norm{border-left-color:var(--yellow);box-shadow:inset 10px 0 18px -12px rgba(245,158,11,0.35)} .t-trash{border-left-color:var(--red);box-shadow:inset 10px 0 18px -12px rgba(239,68,68,0.38)} .tier-label{display:flex;align-items:flex-start;justify-content:center;padding:14px 8px;font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;text-align:center;color:#fff} .tier-label-inner{position:sticky;top:48px;display:flex;flex-direction:column;align-items:center;gap:4px} .tier-count{font-size:11px;font-weight:600;opacity:0.88;background:rgba(0,0,0,0.22);padding:2px 7px;border-radius:999px} .t-great .tier-label{background:var(--green-bg)} .t-good .tier-label{background:var(--lime-bg)} .t-norm .tier-label{background:var(--yellow-bg)} .t-trash .tier-label{background:var(--red-bg)} .tier-grid{padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px;align-content:start} .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:8px;text-decoration:none;color:inherit;transition:transform 0.12s ease,border-color 0.12s ease;height:100%} .card:hover{transform:translateY(-2px);border-color:#60a5fa} .thumb{width:100%;height:82px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:7px;background:#2b1f29} .thumb img{width:100%;height:100%;object-fit:contain;background:#fff} .badge{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;background:linear-gradient(135deg,#3c261d 0%,#24191e 100%)} .badge.sets{background:linear-gradient(135deg,#3b1d5e 0%,#221536 100%)} .badge.nosug{background:linear-gradient(135deg,#164e4a 0%,#102a2a 100%)} .badge-brand{font-size:11px;font-weight:800;color:#f8fafc;line-height:1.15;max-height:2.3em;overflow:hidden} .badge-cat{font-size:9px;text-transform:uppercase;letter-spacing:0.05em;color:#cbd5e1;margin-top:3px;opacity:0.85} .name{font-size:11.5px;font-weight:600;color:#f1f5f9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px;flex:1} .meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:5px} .ppg{font-size:13px;font-weight:800;color:#fbbf24} .price{font-size:11px;color:var(--muted)} .sub-tier{font-size:10px;color:#94a3b8;margin-bottom:5px} .sub-tier b{color:#e2e8f0} .tags{display:flex;flex-wrap:wrap;gap:3px} .tag{font-size:9.5px;font-weight:700;padding:2px 5px;border-radius:4px;line-height:1.1} .tag.good{background:rgba(34,197,94,0.16);color:#86efac} .tag.warn{background:rgba(245,158,11,0.18);color:#fcd34d} .tag.bad{background:rgba(239,68,68,0.18);color:#fca5a5} .tag.info{background:rgba(59,130,246,0.18);color:#93c5fd} .tag.muted{background:rgba(156,163,175,0.18);color:#d1d5db} @media (max-width:720px){header{padding:6px 10px} .subtitle{display:none} h1{font-size:14px} .top-row{gap:6px} .tabs{flex:1} .tab-btn{flex:1;text-align:center;padding:5px 6px;font-size:11.5px} .counter{margin-left:0;width:100%} .search{max-width:none;width:100%} .tier-row{grid-template-columns:1fr;border-left-width:5px} .tier-label{justify-content:flex-start;padding:8px 12px} .tier-label-inner{position:static;flex-direction:row;gap:8px} .tier-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:7px} .thumb{height:74px} main{padding:var(--hdr-space) 8px 0} }.card.oos{opacity:0.56}.old-price{text-decoration:line-through;color:#667085;margin-right:4px;font-size:10px}.price-diff{font-size:9.5px;font-weight:700;margin-left:3px}.price-diff.up{color:#f87171}.price-diff.down{color:#4ade80}.tag.store{background:rgba(59,130,246,0.18);color:#93c5fd}.state-box{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:34px 16px;text-align:center;color:var(--muted);font-size:13.5px}.spinner{width:28px;height:28px;border:3px solid #2a303e;border-top-color:#f59e0b;border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.retry-btn{margin-top:12px;border:1px solid #f59e0b;background:#2a2211;color:#fde68a;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}</style></head><body><header id="hdr"><div class="top-row"><div><h1 id="page-title">Тир-лист шоколада</h1><div class="subtitle" id="page-subtitle">Сортировка внутри ряда: второй критерий (Отлично → Трэш), затем по возрастанию ₽/г</div></div><div class="bar-actions"><div class="tabs"><button class="tab-btn active" data-mode="t1">Тир 1: Качество</button><button class="tab-btn" data-mode="t2">Тир 2: Выгода</button></div><button class="icon-btn" id="toggle-filters" aria-expanded="false">Фильтры</button><button class="icon-btn" id="toggle-legend" aria-expanded="false">Легенда</button><button class="icon-btn" id="toggle-hdr" title="Свернуть меню">▲</button></div></div><div class="drawer" id="drawer"><div class="legend" id="legend"><span><i class="dot g"></i><b>Зелёный</b>: чистый состав (без пальмы, ши, ЭКМ и Е476)</span><span><i class="dot y"></i><b>Жёлтый</b>: спорно / добавки (Е476, ароматизаторы, подсластители, красители)</span><span><i class="dot r"></i><b>Красный</b>: нежелательно (пальмовое масло, ши, ЭКМ, растительные жиры)</span></div><div class="controls" id="controls"><div class="filter-group" role="group" aria-label="Тип продукта"><span class="filter-lbl">Тип:</span><button class="chip chip-all active" data-cat="Все" type="button" aria-pressed="true"><span class="lbl">Снять все</span></button><button class="chip chip-type active" data-cat="Молочный" type="button" aria-pressed="true"><span class="chk">✓</span>Молочный</button><button class="chip chip-type active" data-cat="Тёмный" type="button" aria-pressed="true"><span class="chk">✓</span>Тёмный</button><button class="chip chip-type active" data-cat="Белый" type="button" aria-pressed="true"><span class="chk">✓</span>Белый</button><button class="chip chip-type active" data-cat="Пористый" type="button" aria-pressed="true"><span class="chk">✓</span>Пористый</button><button class="chip chip-type active" data-cat="Наборы и ассорти" type="button" aria-pressed="true"><span class="chk">✓</span>Наборы и ассорти</button><button class="chip chip-type active" data-cat="Батончики" type="button" aria-pressed="true"><span class="chk">✓</span>Батончики</button><button class="chip chip-type active" data-cat="Паста" type="button" aria-pressed="true"><span class="chk">✓</span>Паста</button><button class="chip chip-type active" data-cat="Фигурки/яйца" type="button" aria-pressed="true"><span class="chk">✓</span>Фигурки/яйца</button></div><div class="filter-sep" aria-hidden="true"></div><div class="filter-group" role="group" aria-label="Сахар"><span class="filter-lbl">Сахар:</span><button class="chip chip-sugar active" data-sugar="1" type="button" aria-pressed="true"><span class="chk">✓</span>С сахаром</button><button class="chip chip-sugar active" data-sugar="0" type="button" aria-pressed="true"><span class="chk">✓</span>Без сахара</button></div><input class="search" id="search" type="search" placeholder="Поиск по бренду, вкусу или составу…" /><div class="counter" id="counter">Загрузка…</div></div></div></header><div class="mini-bar" id="mini-bar"><div class="mini-tier"><span class="mini-dot" id="mini-dot"></span><span id="mini-name">ОТЛИЧНО</span><span class="mini-count" id="mini-count">0</span></div><button class="mini-expand" id="mini-expand">▼ Меню</button></div><main id="board"><div class="state-box"><div class="spinner"></div><div>Загружаем актуальные цены...</div></div></main><script>
 
-  <div id="content">
-    <div class="state-box">
-      <div class="spinner"></div>
-      <div>Загружаем актуальные цены...</div>
-    </div>
-  </div>
+const DATA_URL = "https://script.google.com/macros/s/AKfycbyRlzI9cZG56Ij3eDpzchRiKYYngNlDXO1kIxlzmhT98Q-gNoDVF3ZFdBczIxplDyZd/exec?format=json";
+let ITEMS = [];
+let updatedAt = "";
 
-  <script>
-    const DATA_URL = "https://script.google.com/macros/s/AKfycbyRlzI9cZG56Ij3eDpzchRiKYYngNlDXO1kIxlzmhT98Q-gNoDVF3ZFdBczIxplDyZd/exec?format=json";
-    const ORDER = ["Отлично", "Хорошо", "Норм", "Трэш"];
-    const COLORS = {
-      "Отлично": "#22c55e",
-      "Хорошо": "#84cc16",
-      "Норм": "#f59e0b",
-      "Трэш": "#ef4444"
-    };
+function guessCategoryFromName(name) {
+  const s = String(name || "").toLowerCase();
+  if (s.includes("батончик")) return "Батончики";
+  if (s.includes("паста")) return "Паста";
+  if (s.includes("конфет") || s.includes("набор") || s.includes("ассорти")) return "Наборы и ассорти";
+  if (s.includes("фигурк") || s.includes("яйц")) return "Фигурки/яйца";
+  if (s.includes("порист")) return "Пористый";
+  if (s.includes("белый")) return "Белый";
+  if (s.includes("молочн")) return "Молочный";
+  return "Тёмный";
+}
 
-    let allItems = [];
-    let allTypes = [];
-    let selectedTypes = new Set();
-    let updatedAt = "";
-    let isTier2 = false;
-    let sugarMode = "all";
+function guessBrandFromName(name) {
+  const s = String(name || "").replace(/^(Шоколад|Конфеты|Батончик|Паста|Набор|Десерт|Фигурка|Яйцо)\s+(молочный|темный|тёмный|горький|белый|пористый|шоколадный|ореховая|шоколадно-ореховая)?\s*/i, "").trim();
+  const words = s.split(/\s+/).filter(Boolean);
+  return (words.slice(0, 2).join(" ") || "Шоколад").slice(0, 24);
+}
 
-    function esc(s) {
-      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
-      });
+function getStoreDomain(url) {
+  if (!url) return "";
+  try {
+    const host = new URL(url).hostname.replace(/^www\./i, "").toLowerCase();
+    if (!host || host === "lenta.com" || host.endsWith(".lenta.com")) return "";
+    return host;
+  } catch (_) {
+    return "";
+  }
+}
+
+function num(v) {
+  const n = Number(v);
+  return isFinite(n) ? n : 0;
+}
+
+function normalizeItem(raw) {
+  const name = String(raw.name || "").trim();
+  const comp = String(raw.composition || raw.comp || "").trim();
+  const rawCat = String(raw.type || raw.cat || "").trim();
+  const isSugarCat = rawCat.toLowerCase() === "без сахара";
+  const cat = isSugarCat || !ALL_CATS.includes(rawCat)
+    ? (ALL_CATS.includes(rawCat) ? rawCat : guessCategoryFromName(name))
+    : rawCat;
+  const isSugarFree = isSugarCat || (typeof raw.sugar_free === "boolean"
+    ? raw.sugar_free
+    : (name + " " + rawCat + " " + comp).toLowerCase().includes("без сахара"));
+  const card = num(raw.price_card);
+  const reg = num(raw.price_reg);
+  const oldPrice = num(raw.old_price);
+  const effRaw = num(raw.eff_price);
+  const eff = effRaw > 0 ? effRaw : (card > 0 ? card : reg);
+  const weightG = num(raw.weight_g);
+  const ppgRaw = num(raw.ppg);
+  const ppg = ppgRaw > 0 ? ppgRaw : (weightG > 0 && eff > 0 ? eff / weightG : null);
+  const tags = Array.isArray(raw.tags) ? raw.tags.slice() : [];
+  if (!tags.length && comp) {
+    const lc = comp.toLowerCase();
+    if (lc.includes("без пальм") && !lc.includes("е476") && !lc.includes("e476")) {
+      tags.push(["чистый состав", "good"]);
+    } else if (lc.includes("е476") || lc.includes("e476")) {
+      tags.push(["Е476", "warn"]);
     }
-
-    function getStoreDomain(url) {
-      if (!url) return "";
-      try {
-        const host = new URL(url).hostname.replace(/^www\./i, "").toLowerCase();
-        if (!host || host === "lenta.com" || host.endsWith(".lenta.com")) return "";
-        return host;
-      } catch (_) {
-        return "";
-      }
+    if ((lc.includes("пальм") && !lc.includes("без пальм")) || lc.includes("экм") || (lc.includes("ши") && !lc.includes("без ши") && !lc.includes("масло ши?"))) {
+      if (lc.includes("пальм") && !lc.includes("без пальм")) tags.push(["пальмовое", "bad"]);
+      if (lc.includes("экм")) tags.push(["ЭКМ", "bad"]);
     }
+    if (isSugarFree) tags.push(["без сахара", "info"]);
+  }
+  const url = String(raw.url || "").trim();
+  const domain = getStoreDomain(url);
+  if (domain) tags.push([domain, "store"]);
+  const inStock = raw.in_stock !== false;
+  if (!inStock) tags.push(["Нет в наличии", "bad"]);
+  return {
+    sku: String(raw.sku || "").trim(),
+    name: name,
+    brand: String(raw.brand || "").trim() || guessBrandFromName(name),
+    comp: comp,
+    cat: cat,
+    sugar: isSugarFree ? 0 : 1,
+    t1: String(raw.tier1 || raw.t1 || "Норм").trim(),
+    t2: String(raw.tier2 || raw.t2 || raw.tier1 || "Трэш").trim(),
+    card: card > 0 ? card : null,
+    reg: reg > 0 ? reg : null,
+    old_price: oldPrice > 0 ? oldPrice : null,
+    eff_price: eff > 0 ? eff : null,
+    display_price: eff > 0 ? eff : null,
+    ppg: ppg,
+    weight_g: weightG,
+    photo: String(raw.image_url || raw.photo_url || raw.photo || "").trim(),
+    url: url,
+    in_stock: inStock,
+    tags: tags
+  };
+}
 
-    function sanitizeNumber(v) {
-      const n = Number(v);
-      return isFinite(n) ? n : 0;
+const ORDER = ['Отлично', 'Хорошо', 'Норм', 'Трэш'];
+const ROW_CLASS = {
+'Отлично': 't-great',
+'Хорошо': 't-good',
+'Норм': 't-norm',
+'Трэш': 't-trash'
+};
+const TIER_COLORS = {
+'Отлично': '#22c55e',
+'Хорошо': '#84cc16',
+'Норм': '#f59e0b',
+'Трэш': '#ef4444'
+};
+let mode = 't1';
+const ALL_CATS = ["Молочный","Тёмный","Белый","Пористый","Наборы и ассорти","Батончики","Паста","Фигурки/яйца"];
+let activeCats = new Set(ALL_CATS);
+let activeSugar = new Set([0, 1]);
+let query = '';
+let isCollapsed = false;
+let userExpandedWhileScrolled = false;
+let lastTierName = '';
+const hdr = document.getElementById('hdr');
+const miniBar = document.getElementById('mini-bar');
+const miniDot = document.getElementById('mini-dot');
+const miniName = document.getElementById('mini-name');
+const miniCount = document.getElementById('mini-count');
+const miniExpand = document.getElementById('mini-expand');
+const controls = document.getElementById('controls');
+const legend = document.getElementById('legend');
+const drawer = document.getElementById('drawer');
+const btnFilters = document.getElementById('toggle-filters');
+const btnLegend = document.getElementById('toggle-legend');
+const btnHdr = document.getElementById('toggle-hdr');
+const isMobile = window.matchMedia('(max-width: 720px)').matches;
+let filtersOpen = !isMobile;
+let legendOpen = !isMobile;
+function measureHeaderOffset() {
+const h = hdr.offsetHeight || 76;
+document.documentElement.style.setProperty('--hdr-space', (h + 10) + 'px');
+}
+function syncDrawer() {
+controls.style.display = filtersOpen ? 'flex' : 'none';
+legend.classList.toggle('collapsed', !legendOpen);
+drawer.classList.toggle('collapsed', !filtersOpen && !legendOpen);
+btnFilters.classList.toggle('active', filtersOpen);
+btnLegend.classList.toggle('active', legendOpen);
+btnFilters.setAttribute('aria-expanded', String(filtersOpen));
+btnLegend.setAttribute('aria-expanded', String(legendOpen));
+if (!isCollapsed) {
+requestAnimationFrame(measureHeaderOffset);
+}
+}
+syncDrawer();
+btnFilters.addEventListener('click', () => { filtersOpen = !filtersOpen; syncDrawer(); });
+btnLegend.addEventListener('click', () => { legendOpen = !legendOpen; syncDrawer(); });
+function applyCollapsed(next) {
+if (next === isCollapsed) return; // NEVER touch DOM unless state actually flips
+isCollapsed = next;
+hdr.classList.toggle('is-hidden', isCollapsed);
+miniBar.classList.toggle('is-visible', isCollapsed);
+if (isCollapsed) updateActiveTier();
+}
+btnHdr.addEventListener('click', () => {
+userExpandedWhileScrolled = false;
+applyCollapsed(true);
+});
+miniExpand.addEventListener('click', () => {
+userExpandedWhileScrolled = true;
+applyCollapsed(false);
+});
+function updateActiveTier() {
+const sections = document.querySelectorAll('.tier-row');
+if (!sections.length){miniName.textContent='ПУСТО';miniCount.textContent='0';miniDot.style.background='#475467';miniBar.style.borderLeftColor='#475467';lastTierName='';return;}
+const anchor = 52;
+let current = sections[0];
+for (const sec of sections) {
+if (sec.getBoundingClientRect().top <= anchor) {
+current = sec;
+} else {
+break;
+}
+}
+const tName = current.dataset.tier || 'Отлично';
+const tCount = current.dataset.count || '';
+const key = tName + '|' + tCount;
+if (key === lastTierName) return;
+lastTierName = key;
+const color = TIER_COLORS[tName] || '#22c55e';
+miniName.textContent = tName.toUpperCase();
+miniCount.textContent = tCount;
+miniDot.style.background = color;
+miniBar.style.borderLeftColor = color;
+}
+let ticking = false;
+window.addEventListener('scroll', () => {
+if (!isCollapsed || ticking) return;
+ticking = true;
+requestAnimationFrame(() => {
+if (isCollapsed) updateActiveTier();
+ticking = false;
+});
+}, { passive: true });
+function esc(s) {
+return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function rank(val) {
+const i = ORDER.indexOf(val);
+return i === -1 ? 99 : i;
+}
+function badgeClass(cat) {
+if (cat === 'Наборы и ассорти') return 'badge sets';
+if (cat === 'Без сахара') return 'badge nosug';
+return 'badge';
+}
+function renderCard(it) {
+const ppgText = it.ppg != null ? it.ppg.toFixed(2).replace('.', ',') + ' ₽/г' : '';
+const priceNum = it.display_price ?? it.card ?? it.eff_price ?? it.reg;
+const oldNum = it.old_price;
+const diff = (oldNum != null && oldNum > 0 && priceNum != null && priceNum > 0) ? (priceNum - oldNum) : 0;
+const hasDiff = Math.abs(diff) >= 0.5;
+const diffPct = oldNum > 0 ? (diff / oldNum) * 100 : 0;
+const oldHtml = hasDiff ? `<span class="old-price">${Math.round(oldNum)} ₽</span>` : '';
+const diffHtml = hasDiff ? `<span class="price-diff ${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '+' : ''}${Math.round(diff)} ₽ (${diff > 0 ? '+' : ''}${diffPct.toFixed(0)}%)</span>` : '';
+const priceHtml = priceNum != null ? `<span class="price">${oldHtml}${Math.round(priceNum)} ₽${diffHtml}</span>` : '';
+const otherLabel = mode === 't1' ? 'Выгода' : 'Качество';
+const otherVal = mode === 't1' ? it.t2 : it.t1;
+const fallbackHtml = `<div class="${badgeClass(it.cat)}"><div class="badge-brand">${esc(it.brand)}</div><div class="badge-cat">${esc(it.cat === 'Наборы и ассорти' ? 'НАБОРЫ' : it.cat)}</div></div>`;
+const thumbHtml = it.photo
+? `<img src="${esc(it.photo)}" alt="${esc(it.brand)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML=this.dataset.fb" data-fb="${esc(fallbackHtml)}" />`
+: fallbackHtml;
+const tagsHtml = (it.tags || []).map(([txt, cls]) => `<span class="tag ${cls === 'ok' ? 'good' : cls}">${esc(txt)}</span>`).join('');
+return `<a class="card${it.in_stock === false ? ' oos' : ''}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" title="${esc(it.comp)}">
+<div class="thumb">${thumbHtml}</div>
+<div class="name">${esc(it.name)}</div>
+<div class="meta"><span class="ppg">${ppgText}</span>${priceHtml}</div>
+<div class="sub-tier">${otherLabel}: <b>${esc(otherVal)}</b></div>
+<div class="tags">${tagsHtml}</div>
+</a>`;
+}
+function render() {
+const q = query.trim().toLowerCase();
+const filtered = ITEMS.filter(it => {
+if (!activeCats.has(it.cat) || !activeSugar.has(it.sugar)) return false;
+if (q && !(it.name.toLowerCase().includes(q) || (it.comp || '').toLowerCase().includes(q) || (it.brand || '').toLowerCase().includes(q))) return false;
+return true;
+});
+document.getElementById('counter').textContent = `Показано: ${filtered.length} из ${ITEMS.length}`;
+const primaryKey = mode;
+const secondaryKey = mode === 't1' ? 't2' : 't1';
+const board = document.getElementById('board');
+let html = '';
+for (const tier of ORDER) {
+const rowItems = filtered
+.filter(it => it[primaryKey] === tier)
+.sort((a, b) => {
+const sDiff = rank(a[secondaryKey]) - rank(b[secondaryKey]);
+if (sDiff !== 0) return sDiff;
+const pDiff = (a.ppg ?? 9999) - (b.ppg ?? 9999);
+if (pDiff !== 0) return pDiff;
+return a.name.localeCompare(b.name, 'ru');
+});
+if (rowItems.length === 0) continue;
+html += `<section class="tier-row ${ROW_CLASS[tier]}" data-tier="${esc(tier)}" data-count="${rowItems.length}">
+<div class="tier-label"><div class="tier-label-inner"><span>${esc(tier)}</span><span class="tier-count">${rowItems.length}</span></div></div>
+<div class="tier-grid">${rowItems.map(renderCard).join('')}</div>
+</section>`;
+}
+board.innerHTML = html || '<div style="padding:32px;text-align:center;color:#98a2b3;">Ничего не найдено</div>';
+lastTierName = '';
+updateActiveTier();
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+mode = btn.dataset.mode;
+render();
+});
+});
+function syncChips(){
+const allOn=activeCats.size===ALL_CATS.length;
+document.querySelectorAll('.chip[data-cat]').forEach(c=>{
+const cat=c.dataset.cat;
+const on=cat==='Все'?allOn:activeCats.has(cat);
+c.classList.toggle('active',on);
+c.setAttribute('aria-pressed',String(on));
+if(cat==='Все'){const lbl=c.querySelector('.lbl');if(lbl)lbl.textContent=allOn?'Снять все':'Выбрать все';}
+else{const chk=c.querySelector('.chk');if(chk)chk.textContent=on?'✓':'';}
+});
+document.querySelectorAll('.chip[data-sugar]').forEach(c=>{
+const sv=Number(c.dataset.sugar);
+const on=activeSugar.has(sv);
+c.classList.toggle('active',on);
+c.setAttribute('aria-pressed',String(on));
+const chk=c.querySelector('.chk');
+if(chk)chk.textContent=on?'✓':'';
+});
+}
+document.querySelectorAll('.chip[data-cat]').forEach(chip=>{
+chip.addEventListener('click',()=>{
+const cat=chip.dataset.cat;
+if(cat==='Все'){activeCats=activeCats.size===ALL_CATS.length?new Set():new Set(ALL_CATS);}
+else if(activeCats.has(cat)){activeCats.delete(cat);}
+else{activeCats.add(cat);}
+syncChips();render();
+});
+});
+document.querySelectorAll('.chip[data-sugar]').forEach(chip=>{
+chip.addEventListener('click',()=>{
+const sv=Number(chip.dataset.sugar);
+if(activeSugar.has(sv)){activeSugar.delete(sv);}
+else{activeSugar.add(sv);}
+syncChips();render();
+});
+});
+document.getElementById('search').addEventListener('input', e => {
+query = e.target.value;
+render();
+});
+window.addEventListener('resize', () => {
+if (!isCollapsed) measureHeaderOffset();
+});
+async function loadCatalog() {
+  const board = document.getElementById('board');
+  board.innerHTML = '<div class="state-box"><div class="spinner"></div><div>Загружаем актуальные цены...</div></div>';
+  try {
+    const res = await fetch(DATA_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const rawItems = Array.isArray(data.items) ? data.items : [];
+    ITEMS = rawItems.map(normalizeItem).filter(it => it.name.length > 0);
+    updatedAt = String(data.updated_at || data.updatedAt || '').trim();
+    document.getElementById('page-title').textContent = `Тир-лист шоколада lenta.com (${ITEMS.length} SKU)`;
+    if (updatedAt) {
+      document.getElementById('page-subtitle').textContent = `Обновлено: ${updatedAt} · сортировка: второй критерий (Отлично → Трэш), затем по ₽/г`;
     }
-
-    function normalizeItem(raw) {
-      const priceCard = sanitizeNumber(raw.price_card);
-      const priceReg = sanitizeNumber(raw.price_reg);
-      const effRaw = sanitizeNumber(raw.eff_price);
-      const effPrice = effRaw > 0 ? effRaw : (priceCard > 0 ? priceCard : priceReg);
-      const oldPrice = sanitizeNumber(raw.old_price);
-      const weightG = sanitizeNumber(raw.weight_g);
-      const ppgRaw = sanitizeNumber(raw.ppg);
-      const ppg = ppgRaw > 0 ? ppgRaw : (weightG > 0 && effPrice > 0 ? effPrice / weightG : 0);
-      const name = String(raw.name || "").trim();
-      const type = String(raw.type || "Прочее").trim();
-      const comp = String(raw.composition || "").trim();
-      const sugarFree = typeof raw.sugar_free === "boolean"
-        ? raw.sugar_free
-        : (name + " " + type + " " + comp).toLowerCase().includes("без сахара");
-
-      return {
-        sku: String(raw.sku || "").trim(),
-        name: name,
-        type: type,
-        sugarFree: sugarFree,
-        weightG: weightG,
-        effPrice: effPrice,
-        oldPrice: oldPrice,
-        ppg: ppg,
-        tier1: String(raw.tier1 || "Норм").trim(),
-        tier2: String(raw.tier2 || raw.tier1 || "Трэш").trim(),
-        inStock: raw.in_stock !== false,
-        url: String(raw.url || "").trim(),
-        imageUrl: String(raw.image_url || raw.photo_url || "").trim()
-      };
-    }
-
-    function setMode(t2) {
-      isTier2 = t2;
-      document.getElementById("btnT1").classList.toggle("active", !t2);
-      document.getElementById("btnT2").classList.toggle("active", t2);
-      render();
-    }
-
-    function setSugar(mode) {
-      sugarMode = mode;
-      document.querySelectorAll("#sugarChips .chip").forEach(function (b) {
-        b.classList.toggle("active", b.dataset.sugar === mode);
-      });
-      render();
-    }
-
-    function renderTypeChips() {
-      const box = document.getElementById("typeChips");
-      if (!allTypes.length) {
-        box.innerHTML = "";
-        return;
-      }
-      const allOn = selectedTypes.size === allTypes.length;
-      let html = '<span class="meta">Тип:</span>';
-      html += '<button class="chip util" type="button" onclick="toggleAllTypes()">' +
-        (allOn ? "Снять все" : "Выбрать все") + "</button>";
-      for (const t of allTypes) {
-        const active = selectedTypes.has(t) ? " active" : "";
-        html += '<button class="chip' + active + '" type="button" data-type="' + esc(t) +
-          '" onclick="toggleType(this.dataset.type)">' + esc(t) + "</button>";
-      }
-      box.innerHTML = html;
-    }
-
-    function toggleAllTypes() {
-      if (selectedTypes.size === allTypes.length) {
-        selectedTypes.clear();
-      } else {
-        selectedTypes = new Set(allTypes);
-      }
-      renderTypeChips();
-      render();
-    }
-
-    function toggleType(type) {
-      if (selectedTypes.has(type)) {
-        selectedTypes.delete(type);
-      } else {
-        selectedTypes.add(type);
-      }
-      renderTypeChips();
-      render();
-    }
-
-    function render() {
-      const content = document.getElementById("content");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const filtered = allItems.filter(function (it) {
-        if (!selectedTypes.has(it.type)) return false;
-        if (sugarMode === "with" && it.sugarFree) return false;
-        if (sugarMode === "free" && !it.sugarFree) return false;
-        if (q && !it.name.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      document.getElementById("mainTitle").textContent =
-        "Тир-лист шоколада (" + filtered.length + "/" + allItems.length + ")";
-      document.getElementById("metaLine").textContent =
-        updatedAt ? ("Обновлено: " + updatedAt) : "Актуальный каталог";
-
-      const grouped = { "Отлично": [], "Хорошо": [], "Норм": [], "Трэш": [] };
-      for (const it of filtered) {
-        const key = isTier2 ? it.tier2 : it.tier1;
-        (grouped[key] || grouped["Трэш"]).push(it);
-      }
-
-      let html = "";
-      for (const tier of ORDER) {
-        const list = grouped[tier] || [];
-        const color = COLORS[tier] || "#98a2b3";
-        html += '<section class="tier">';
-        html += '<div class="tier-bar" style="background:' + color + '"></div>';
-        html += '<div class="tier-body">';
-        html += '<div class="tier-title" style="color:' + color + '">' + tier + " (" + list.length + ")</div>";
-
-        if (list.length === 0) {
-          html += '<div class="empty">Нет позиций по текущим фильтрам</div>';
-        } else {
-          html += '<div class="grid">';
-          for (const it of list) {
-            const diff = (it.oldPrice > 0 && it.effPrice > 0) ? (it.effPrice - it.oldPrice) : 0;
-            const hasDiff = Math.abs(diff) >= 0.5;
-            const diffPct = it.oldPrice > 0 ? (diff / it.oldPrice) * 100 : 0;
-            const storeDomain = getStoreDomain(it.url);
-            const tag = it.url ? "a" : "div";
-            const attrs = it.url ? ('href="' + esc(it.url) + '" target="_blank" rel="noopener"') : "";
-
-            html += "<" + tag + ' class="item' + (it.inStock ? "" : " oos") + '" ' + attrs + ">";
-
-            if (it.imageUrl) {
-              html += '<div class="img-wrap"><img loading="lazy" src="' + esc(it.imageUrl) +
-                '" alt="' + esc(it.name) + '" onerror="this.parentNode.innerHTML=\'<span class=\\\'img-ph\\\'>Нет фото</span>\'"></div>';
-            } else {
-              html += '<div class="img-wrap"><span class="img-ph">Нет фото</span></div>';
-            }
-
-            html += '<div class="name">' + esc(it.name) + "</div>";
-            html += '<div class="price-row" style="color:' + color + '">';
-            if (hasDiff) {
-              html += '<span class="old-price">' + it.oldPrice.toFixed(0) + " ₽</span>";
-            }
-            html += (it.effPrice > 0 ? it.effPrice.toFixed(0) + " ₽" : "—");
-            if (it.ppg > 0) {
-              html += " · " + it.ppg.toFixed(2) + " ₽/г";
-            }
-            html += "</div>";
-
-            if (hasDiff) {
-              const cls = diff > 0 ? "up" : "down";
-              const sign = diff > 0 ? "+" : "";
-              html += '<div class="diff ' + cls + '">' + sign + diff.toFixed(0) + " ₽ (" +
-                sign + diffPct.toFixed(1) + "%)</div>";
-            }
-
-            html += '<div class="sub">' + (it.weightG > 0 ? (it.weightG.toFixed(0) + " г · ") : "") +
-              esc(it.type) + "</div>";
-
-            if (storeDomain || !it.inStock) {
-              html += '<div class="badges">';
-              if (storeDomain) {
-                html += '<span class="badge store">' + esc(storeDomain) + "</span>";
-              }
-              if (!it.inStock) {
-                html += '<span class="badge oos">Нет в наличии</span>';
-              }
-              html += "</div>";
-            }
-
-            html += "</" + tag + ">";
-          }
-          html += "</div>";
-        }
-        html += "</div></section>";
-      }
-      content.innerHTML = html;
-    }
-
-    async function loadCatalog() {
-      const content = document.getElementById("content");
-      content.innerHTML = '<div class="state-box"><div class="spinner"></div><div>Загружаем актуальные цены...</div></div>';
-      try {
-        const res = await fetch(DATA_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const rawItems = Array.isArray(data.items) ? data.items : [];
-        allItems = rawItems.map(normalizeItem).filter(function (it) { return it.name.length > 0; });
-        updatedAt = String(data.updated_at || data.updatedAt || "").trim();
-        allTypes = Array.from(new Set(allItems.map(function (i) { return i.type; }))).sort();
-        selectedTypes = new Set(allTypes);
-        renderTypeChips();
-        render();
-      } catch (err) {
-        document.getElementById("metaLine").textContent = "Ошибка загрузки";
-        content.innerHTML =
-          '<div class="state-box">' +
-          '<div>Не удалось загрузить каталог. Проверьте подключение и попробуйте ещё раз.</div>' +
-          '<button class="retry-btn" type="button" onclick="loadCatalog()">Повторить</button>' +
-          "</div>";
-      }
-    }
-
-    loadCatalog();
-  </script>
-</body>
-</html>
+    render();
+    measureHeaderOffset();
+  } catch (err) {
+    document.getElementById('counter').textContent = 'Ошибка загрузки';
+    board.innerHTML = '<div class="state-box"><div>Не удалось загрузить каталог. Проверьте подключение и попробуйте ещё раз.</div><button class="retry-btn" type="button" onclick="loadCatalog()">Повторить</button></div>';
+  }
+}
+measureHeaderOffset();
+loadCatalog();
+</script></body></html>
