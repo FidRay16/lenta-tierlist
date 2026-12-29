@@ -46,7 +46,7 @@ jobs:
             fi
           fi
       - run: flutter pub get
-      - run: flutter test test/tier_calculator_test.dart test/version_and_changelog_test.dart
+      - run: flutter test test/tier_calculator_test.dart test/version_and_changelog_test.dart test/price_normalizer_test.dart
       - run: flutter build apk --release
       - name: Rename APK asset
         run: |
@@ -78,7 +78,7 @@ jobs:
             cp branding/app_icon.ico windows/runner/resources/app_icon.ico
           fi
       - run: flutter pub get
-      - run: flutter test test/tier_calculator_test.dart test/version_and_changelog_test.dart
+      - run: flutter test test/tier_calculator_test.dart test/version_and_changelog_test.dart test/price_normalizer_test.dart
       - run: flutter build windows --release
       - name: Zip Windows release
         shell: pwsh

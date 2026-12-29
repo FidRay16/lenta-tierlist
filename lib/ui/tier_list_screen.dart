@@ -62,6 +62,10 @@ class _TierListScreenState extends State<TierListScreen> {
     final store = await _storage.loadSelectedStore();
     final catalog = await _catalogService.loadInitial();
     final overrides = await _storage.loadTier1Overrides();
+    final healed = await _storage.healCorruptedCacheIfNeeded(
+      storeId: store.storeId,
+      catalogItems: catalog.items,
+    );
     final cachedPrices = await _storage.loadPriceCache(store.storeId);
     final history = await _storage.loadRefreshHistory();
 
@@ -97,6 +101,9 @@ class _TierListScreenState extends State<TierListScreen> {
       _refreshHistory = history;
       _catalogSource = '${catalog.sourceLabel} · ${catalog.items.length} SKU';
       _loading = false;
+      if (healed) {
+        _statusText = 'Обнаружен повреждённый кэш цен (копейки) — автоматически сброшен к базе.';
+      }
     });
 
     _checkUpdates(silent: true);
@@ -184,6 +191,14 @@ class _TierListScreenState extends State<TierListScreen> {
       changes: changes,
     );
 
+    if (!mounted) return;
+    // Показываем ПРЕДПРОСМОТР изменений ДО сохранения: пользователь жмёт «Применить» или «Отмена»
+    final confirmed = await _showChangelogDialog(report, isPreview: true);
+    if (confirmed != true || !mounted) {
+      setState(() => _statusText = 'Обновление цен отменено — прежние цены сохранены.');
+      return;
+    }
+
     final existing = await _storage.loadPriceCache(_selectedStore.storeId);
     existing.addAll(result);
     await _storage.savePriceCache(_selectedStore.storeId, existing);
@@ -191,7 +206,9 @@ class _TierListScreenState extends State<TierListScreen> {
     await _bootstrap();
 
     if (!mounted) return;
-    _showChangelogDialog(report);
+    setState(() {
+      _statusText = 'Цены применены: изменилось ${report.updatedCount}, без изменений ${report.unchangedCount}.';
+    });
 
     // Опциональная тихая отправка в Google Таблицу, если пользователь сам указал URL
     final gasUrl = await _storage.loadGasSyncUrl();
@@ -206,12 +223,13 @@ class _TierListScreenState extends State<TierListScreen> {
     }
   }
 
-  void _showChangelogDialog([PriceRefreshReport? latest]) {
+  Future<bool?> _showChangelogDialog([PriceRefreshReport? latest, bool isPreview = false]) {
     final report = latest ?? (_refreshHistory.isNotEmpty ? _refreshHistory.first : null);
-    showDialog<void>(
+    return showDialog<bool>(
       context: context,
+      barrierDismissible: !isPreview,
       builder: (ctx) => AlertDialog(
-        title: const Text('Журнал изменений цен'),
+        title: Text(isPreview ? 'Предпросмотр изменений цен' : 'Журнал изменений цен'),
         content: SizedBox(
           width: 480,
           child: report == null
@@ -275,12 +293,35 @@ class _TierListScreenState extends State<TierListScreen> {
                   ],
                 ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Закрыть'),
-          ),
-        ],
+        actions: isPreview
+            ? [
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('Отмена'),
+                ),
+                FilledButton.icon(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  icon: const Icon(Icons.check),
+                  label: const Text('Применить'),
+                ),
+              ]
+            : [
+                TextButton.icon(
+                  onPressed: () async {
+                    Navigator.pop(ctx, false);
+                    await _resetPriceCacheWithConfirm();
+                  },
+                  icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                  label: const Text(
+                    'Сбросить кэш цен',
+                    style: TextStyle(color: Color(0xFFEF4444)),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('Закрыть'),
+                ),
+              ],
       ),
     );
   }
@@ -364,6 +405,36 @@ class _TierListScreenState extends State<TierListScreen> {
     }
   }
 
+  Future<void> _resetPriceCacheWithConfirm() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Сбросить кэш цен?'),
+        content: const Text(
+          'Локальные обновлённые цены и журнал для текущего магазина будут очищены. '
+          'Вернутся проверенные цены из встроенной базы.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Отмена'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Сбросить'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await _storage.clearPriceCache(_selectedStore.storeId);
+    await _storage.clearRefreshHistory();
+    await _bootstrap();
+    if (!mounted) return;
+    setState(() => _statusText = 'Кэш цен сброшен к встроенной базе.');
+  }
+
   Future<void> _showSettingsDialog() async {
     final currentGas = await _storage.loadGasSyncUrl();
     final currentCatalog = await _storage.loadRemoteCatalogUrl();
@@ -409,6 +480,13 @@ class _TierListScreenState extends State<TierListScreen> {
         ),
         actions: [
           TextButton(
+            onPressed: () => Navigator.pop(ctx, 'reset_cache'),
+            child: const Text(
+              'Сбросить кэш цен',
+              style: TextStyle(color: Color(0xFFEF4444)),
+            ),
+          ),
+          TextButton(
             onPressed: () => Navigator.pop(ctx, 'cancel'),
             child: const Text('Отмена'),
           ),
@@ -425,6 +503,10 @@ class _TierListScreenState extends State<TierListScreen> {
     );
 
     if (action == null || action == 'cancel') return;
+    if (action == 'reset_cache') {
+      await _resetPriceCacheWithConfirm();
+      return;
+    }
 
     await _storage.saveGasSyncUrl(gasCtrl.text.trim());
     await _storage.saveRemoteCatalogUrl(catCtrl.text.trim());

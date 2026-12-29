@@ -4,7 +4,9 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../constants.dart';
 import '../models/chocolate_item.dart';
+import 'price_normalizer.dart';
 
 /// Локальное хранилище настроек, выбранного магазина, кэша цен,
 /// журнала изменений цен и правок Тир 1.
@@ -14,6 +16,7 @@ class StorageService {
   static const _kGasSyncUrl = 'gas_sync_url';
   static const _kTier1Overrides = 'tier1_overrides_json';
   static const _kRefreshHistory = 'refresh_history_json';
+  static const _kCacheSchemaVersion = 'price_cache_schema_version';
 
   Future<StoreInfo> loadSelectedStore() async {
     final prefs = await SharedPreferences.getInstance();
@@ -95,9 +98,60 @@ class StorageService {
     );
   }
 
+  Future<void> clearRefreshHistory() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_kRefreshHistory);
+  }
+
   Future<File> _priceCacheFile(String storeId) async {
     final dir = await getApplicationDocumentsDirectory();
     return File('${dir.path}/prices_cache_$storeId.json');
+  }
+
+  /// Авто-исцеление повреждённого кэша v0.3.0/v0.3.1 (где цены хранились в копейках ×100).
+  /// Возвращает true, если кэш был автоматически сброшен.
+  Future<bool> healCorruptedCacheIfNeeded({
+    required String storeId,
+    required List<ChocolateItem> catalogItems,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedVer = prefs.getInt(_kCacheSchemaVersion) ?? 1;
+    if (savedVer < kPriceCacheSchemaVersion) {
+      await clearPriceCache(storeId);
+      await clearRefreshHistory();
+      await prefs.setInt(_kCacheSchemaVersion, kPriceCacheSchemaVersion);
+      return true;
+    }
+
+    final cached = await loadPriceCache(storeId);
+    if (cached.isEmpty) return false;
+
+    final bySku = {for (final it in catalogItems) it.sku: it};
+    var corruptedCount = 0;
+    cached.forEach((sku, snap) {
+      final basePrice = bySku[sku]?.effectivePrice ?? 0.0;
+      if (PriceNormalizer.isCorruptedPrice(snap.effectivePrice, basePrice)) {
+        corruptedCount++;
+      }
+    });
+
+    if (corruptedCount >= 3) {
+      await clearPriceCache(storeId);
+      await clearRefreshHistory();
+      return true;
+    }
+    return false;
+  }
+
+  Future<void> clearPriceCache(String storeId) async {
+    try {
+      final file = await _priceCacheFile(storeId);
+      if (await file.exists()) {
+        await file.delete();
+      }
+    } catch (_) {
+      // ignore
+    }
   }
 
   Future<Map<String, PriceSnapshot>> loadPriceCache(String storeId) async {
@@ -117,6 +171,8 @@ class StorageService {
     String storeId,
     Map<String, PriceSnapshot> prices,
   ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_kCacheSchemaVersion, kPriceCacheSchemaVersion);
     final file = await _priceCacheFile(storeId);
     final payload = prices.map((k, v) => MapEntry(k, v.toJson()));
     await file.writeAsString(jsonEncode(payload));

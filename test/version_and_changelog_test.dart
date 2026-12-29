@@ -4,12 +4,13 @@ import 'package:lenta_chocolate_tierlist/models/chocolate_item.dart';
 import 'package:lenta_chocolate_tierlist/services/update_service.dart';
 
 void main() {
-  test('Версия приложения v0.3.0 и сравнение версий', () {
-    expect(kAppVersion, '0.3.0');
-    expect(UpdateService.isNewerVersion('0.3.1', '0.3.0'), true);
-    expect(UpdateService.isNewerVersion('v0.4.0', '0.3.0'), true);
-    expect(UpdateService.isNewerVersion('0.3.0', '0.3.0'), false);
-    expect(UpdateService.isNewerVersion('0.2.1', '0.3.0'), false);
+  test('Версия приложения v0.3.2 и сравнение версий', () {
+    expect(kAppVersion, '0.3.2');
+    expect(kPriceCacheSchemaVersion, greaterThanOrEqualTo(2));
+    expect(UpdateService.isNewerVersion('0.3.3', '0.3.2'), true);
+    expect(UpdateService.isNewerVersion('v0.4.0', '0.3.2'), true);
+    expect(UpdateService.isNewerVersion('0.3.2', '0.3.2'), false);
+    expect(UpdateService.isNewerVersion('0.3.1', '0.3.2'), false);
   });
 
   test('Подсчёт разницы цены в журнале изменений', () {

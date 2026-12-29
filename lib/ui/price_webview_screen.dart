@@ -8,6 +8,7 @@ import 'package:webview_flutter_windows/webview_flutter_windows.dart' as ww;
 
 import '../models/chocolate_item.dart';
 import '../services/lenta_js_collector.dart';
+import '../services/price_normalizer.dart';
 
 /// Встроенный мини-браузер (Android WebView / Windows WebView2) для быстрого
 /// пакетного обновления цен внутри открытой сессии lenta.com.
@@ -115,8 +116,10 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
       final sku = (msg['sku'] ?? '').toString();
       if (sku.isEmpty) return;
       final inStock = msg['in_stock'] as bool? ?? true;
-      final card = (msg['price_card'] as num?)?.toDouble() ?? 0.0;
-      final reg = (msg['price_reg'] as num?)?.toDouble() ?? 0.0;
+      final rawCard = (msg['price_card'] as num?)?.toDouble() ?? 0.0;
+      final rawReg = (msg['price_reg'] as num?)?.toDouble() ?? 0.0;
+      final card = PriceNormalizer.normalizeLentaPrice(rawCard);
+      final reg = PriceNormalizer.normalizeLentaPrice(rawReg);
       final fullComp = (msg['full_comp'] ?? '').toString();
 
       final prev = widget.items.firstWhere(

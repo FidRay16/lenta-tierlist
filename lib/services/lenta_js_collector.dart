@@ -3,7 +3,8 @@ import 'dart:convert';
 import '../models/chocolate_item.dart';
 
 /// Генератор ускоренного JS-сборщика цен (батчами по 6 параллельных запросов
-/// с автоматической паузой при 429/QRATOR) + подавление запроса геолокации.
+/// с автоматической паузой при 429/QRATOR), нормализацией копеек в рубли
+/// и подавлением запроса геолокации.
 class LentaJsCollector {
   /// JS-скрипт, который подавляет браузерный запрос геолокации lenta.com.
   static const String suppressGeolocationScript =
@@ -40,14 +41,22 @@ class LentaJsCollector {
       '  const BATCH = $concurrency;',
       '  const sleep = (ms) => new Promise(r => setTimeout(r, ms));',
       '  let done = 0, ok = 0, oos = 0, errs = 0, backoffMs = 180;',
+      '  function toRubles(rawStr) {',
+      '    if (!rawStr) return 0;',
+      '    const num = parseFloat(rawStr) || 0;',
+      '    if (num <= 0) return 0;',
+      '    // В JSON API lenta.com цены приходят в ЦЕЛЫХ КОПЕЙКАХ (17999 -> 179.99 ₽).',
+      '    if (!rawStr.includes(".") && num >= 500) return Math.round(num) / 100;',
+      '    return Math.round(num * 100) / 100;',
+      '  }',
       '  function parseProductHtml(html) {',
       '    let reg = 0, card = 0, inStock = true, fullComp = "";',
       r'    if (/нет в наличии|товар закончился|outofstock/i.test(html)) inStock = false;',
       r'    const mCard = html.match(/"cardPrice"\s*:\s*\{[^}]*"value"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i) || html.match(/"price"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i);',
       r'    const mReg = html.match(/"regularPrice"\s*:\s*\{[^}]*"value"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i) || html.match(/"priceRegular"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i);',
       r'    const mComp = html.match(/"composition"\s*:\s*"([^"]{15,1200})"/i);',
-      '    if (mCard) card = parseFloat(mCard[1]) || 0;',
-      '    if (mReg) reg = parseFloat(mReg[1]) || 0;',
+      '    if (mCard) card = toRubles(mCard[1]);',
+      '    if (mReg) reg = toRubles(mReg[1]);',
       '    if (mComp) fullComp = mComp[1].replace(/\\u003c[^>]*>/g, " ").replace(/\\n/g, " ").trim();',
       '    if (card === 0 && reg > 0) card = reg;',
       '    if (reg === 0 && card > 0) reg = card;',

@@ -24,6 +24,8 @@ class ReleaseInfo {
 }
 
 /// Автообновление напрямую из GitHub Releases (FidRay16/lenta-tierlist).
+/// На Windows корректно работает с кириллицей в пути (например, F:\Мусорка\...)
+/// за счёт UTF-8 с BOM PowerShell-скрипта и -LiteralPath.
 class UpdateService {
   static const String currentVersion = kAppVersion;
 
@@ -72,7 +74,7 @@ class UpdateService {
     }
   }
 
-  /// Сравнивает семантические версии (например, '0.3.1' > '0.3.0').
+  /// Сравнивает семантические версии (например, '0.3.2' > '0.3.0').
   static bool isNewerVersion(String remote, String local) {
     final cleanRemote = remote.trim().replaceFirst(RegExp(r'^v'), '').split('+').first;
     final cleanLocal = local.trim().replaceFirst(RegExp(r'^v'), '').split('+').first;
@@ -86,6 +88,12 @@ class UpdateService {
       if (r < l) return false;
     }
     return false;
+  }
+
+  /// Экранирование строки для однокавычечного PowerShell-литерала.
+  static String _psQuote(String value) {
+    final escaped = value.replaceAll("'", "''");
+    return "'$escaped'";
   }
 
   Future<void> downloadAndInstall({
@@ -117,50 +125,74 @@ class UpdateService {
         throw Exception('В релизе ${release.tag} не найден ZIP-архив для Windows.');
       }
       final tmp = await getTemporaryDirectory();
-      final zipPath = '${tmp.path}/lenta_tierlist_${release.version}_win.zip';
+      final zipPath = '${tmp.path}\\lenta_tierlist_${release.version}_win.zip';
+      final extractDir = '${tmp.path}\\lenta_tierlist_extract_${release.version}';
+      final logPath = '${tmp.path}\\lenta_updater.log';
+      final scriptPath = '${tmp.path}\\update_lenta_tierlist.ps1';
+
       await _downloadFile(url, zipPath, onProgress, 'Скачивание обновления...');
 
       onProgress(1.0, 'Перезапуск...');
       final exePath = Platform.resolvedExecutable;
       final appDir = File(exePath).parent.path;
-      final scriptPath = '${tmp.path}/update_lenta_tierlist.ps1';
 
-      // PowerShell-скрипт: ждёт закрытия PID, распаковывает обновление поверх папки
-      // программы (настройки и кэш в AppData не затрагиваются), запускает EXE и удаляет временные файлы.
+      // Пишем UTF-8 С BOM, чтобы Windows PowerShell 5.1 гарантированно корректно
+      // читал кириллические пути (например, F:\Мусорка\Chocolate_tierlist\...).
       final scriptLines = [
-        r'param([int]$TargetPid, [string]$ZipPath, [string]$AppDir, [string]$ExePath, [string]$SelfScript)',
-        r'while (Get-Process -Id $TargetPid -ErrorAction SilentlyContinue) { Start-Sleep -Milliseconds 300 }',
-        r'Start-Sleep -Milliseconds 400',
-        r'Expand-Archive -Path $ZipPath -DestinationPath $AppDir -Force',
-        r'Start-Process -FilePath $ExePath -WorkingDirectory $AppDir',
-        r'Remove-Item -Path $ZipPath -Force -ErrorAction SilentlyContinue',
-        r'Remove-Item -Path $SelfScript -Force -ErrorAction SilentlyContinue',
+        '\$ErrorActionPreference = "Stop"',
+        '\$logPath = ${_psQuote(logPath)}',
+        '\$targetPid = $pid',
+        '\$zipPath = ${_psQuote(zipPath)}',
+        '\$extractDir = ${_psQuote(extractDir)}',
+        '\$appDir = ${_psQuote(appDir)}',
+        '\$exePath = ${_psQuote(exePath)}',
+        '\$selfScript = ${_psQuote(scriptPath)}',
+        'function Log([string]\$msg) { "\$(Get-Date -Format s) \$msg" | Out-File -FilePath \$logPath -Append -Encoding utf8 }',
+        'try {',
+        '  Log "Start updater pid=\$targetPid appDir=\$appDir"',
+        '  Wait-Process -Id \$targetPid -Timeout 30 -ErrorAction SilentlyContinue',
+        '  Start-Sleep -Milliseconds 600',
+        '  if (Test-Path -LiteralPath \$extractDir) { Remove-Item -LiteralPath \$extractDir -Recurse -Force }',
+        '  Expand-Archive -LiteralPath \$zipPath -DestinationPath \$extractDir -Force',
+        '  Copy-Item -LiteralPath (Join-Path \$extractDir "*") -Destination \$appDir -Recurse -Force',
+        '  Log "Extracted successfully, launching \$exePath"',
+        '  Start-Process -FilePath \$exePath -WorkingDirectory \$appDir',
+        '  Log "Launched"',
+        '} catch {',
+        '  Log "ERROR: \$(\$_.Exception.Message)"',
+        '} finally {',
+        '  if (Test-Path -LiteralPath \$extractDir) { Remove-Item -LiteralPath \$extractDir -Recurse -Force -ErrorAction SilentlyContinue }',
+        '  if (Test-Path -LiteralPath \$zipPath) { Remove-Item -LiteralPath \$zipPath -Force -ErrorAction SilentlyContinue }',
+        '  Remove-Item -LiteralPath \$selfScript -Force -ErrorAction SilentlyContinue',
+        '}',
       ];
-      await File(scriptPath).writeAsString(scriptLines.join('\r\n'));
 
-      await Process.start(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-WindowStyle',
-          'Hidden',
-          '-ExecutionPolicy',
-          'Bypass',
-          '-File',
-          scriptPath,
-          '-TargetPid',
-          '$pid',
-          '-ZipPath',
-          zipPath,
-          '-AppDir',
-          appDir,
-          '-ExePath',
-          exePath,
-          '-SelfScript',
-          scriptPath,
-        ],
-        mode: ProcessStartMode.detached,
-      );
+      final scriptBytes = <int>[
+        0xEF, 0xBB, 0xBF, // UTF-8 BOM
+        ...utf8.encode(scriptLines.join('\r\n')),
+      ];
+      await File(scriptPath).writeAsBytes(scriptBytes, flush: true);
+
+      try {
+        await Process.start(
+          'powershell.exe',
+          [
+            '-NoProfile',
+            '-ExecutionPolicy',
+            'Bypass',
+            '-WindowStyle',
+            'Hidden',
+            '-File',
+            scriptPath,
+          ],
+          mode: ProcessStartMode.detached,
+        );
+      } catch (e) {
+        throw Exception(
+          'Не удалось запустить скрипт автообновления PowerShell ($e). '
+          'Скачайте архив вручную со страницы релизов GitHub.',
+        );
+      }
       exit(0);
     }
 
