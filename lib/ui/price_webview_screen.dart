@@ -292,7 +292,7 @@ class _PriceWebViewScreenState extends State<PriceWebViewScreen> {
         _winCtrl!,
         permissionRequested: (url, kind, isUserInitiated) async {
           // Автоматически подавляем всплывающее окно геолокации
-          if (kind == ww.WebviewPermissionKind.geolocation) {
+          if (kind.name.toLowerCase().contains('geo')) {
             return ww.WebviewPermissionDecision.deny;
           }
           return ww.WebviewPermissionDecision.none;
