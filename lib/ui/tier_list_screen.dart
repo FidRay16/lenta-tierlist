@@ -193,7 +193,7 @@ class _TierListScreenState extends State<TierListScreen> {
 
     if (!mounted) return;
     // Показываем ПРЕДПРОСМОТР изменений ДО сохранения: пользователь жмёт «Применить» или «Отмена»
-    final confirmed = await _showChangelogDialog(report, isPreview: true);
+    final confirmed = await _showChangelogDialog(latest: report, isPreview: true);
     if (confirmed != true || !mounted) {
       setState(() => _statusText = 'Обновление цен отменено — прежние цены сохранены.');
       return;
@@ -223,7 +223,7 @@ class _TierListScreenState extends State<TierListScreen> {
     }
   }
 
-  Future<bool?> _showChangelogDialog([PriceRefreshReport? latest, bool isPreview = false]) {
+  Future<bool?> _showChangelogDialog({PriceRefreshReport? latest, bool isPreview = false}) {
     final report = latest ?? (_refreshHistory.isNotEmpty ? _refreshHistory.first : null);
     return showDialog<bool>(
       context: context,
