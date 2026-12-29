@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тир-лист шоколада</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --card: #1d212b;
+      --border: #2a303e;
+      --text: #e4e7ec;
+      --muted: #98a2b3;
+      --green: #22c55e;
+      --lime: #84cc16;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      line-height: 1.35;
+    }
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .seg button.active {
+      background: #1f3a2e;
+      color: #fff;
+    }
+    input[type="search"] {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 360px;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--green); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #d0d5dd;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .chip:hover { border-color: #4b5563; }
+    .chip.active {
+      background: #1f3a2e;
+      border-color: var(--green);
+      color: #fff;
+      font-weight: 600;
+    }
+    .chip.util {
+      background: #232836;
+      color: #cbd5e1;
+    }
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px;
+      border: 3px solid var(--border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .retry-btn {
+      margin-top: 12px;
+      background: #1f3a2e;
+      border: 1px solid var(--green);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      overflow: hidden;
+    }
+    .tier-bar {
+      width: 6px;
+      flex-shrink: 0;
+    }
+    .tier-body {
+      padding: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .tier-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 9px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s, transform .12s;
+    }
+    .item:hover {
+      border-color: #4b5563;
+      transform: translateY(-1px);
+    }
+    .item.oos { opacity: 0.62; }
+    .img-wrap {
+      height: 98px;
+      background: #0f1115;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .img-ph {
+      font-size: 11px;
+      color: #667085;
+      text-align: center;
+      padding: 0 6px;
+    }
+    .name {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5em;
+    }
+    .price-row {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .old-price {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 400;
+      margin-right: 4px;
+    }
+    .diff {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .diff.up { color: var(--red); }
+    .diff.down { color: var(--green); }
+    .sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #252b3b;
+      color: #cbd5e1;
+    }
+    .badge.store {
+      background: #1d2c42;
+      color: var(--blue);
+    }
+    .badge.oos {
+      background: #3f1d1d;
+      color: var(--red);
+    }
+    .empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    @media (max-width: 520px) {
+      body { padding: 8px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .img-wrap { height: 86px; }
+      .title { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="head">
+      <div class="title" id="mainTitle">Тир-лист шоколада</div>
+      <div class="meta" id="metaLine">Загрузка данных...</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="tablist">
+        <button id="btnT1" class="active" type="button" onclick="setMode(false)">Тир 1: Качество</button>
+        <button id="btnT2" type="button" onclick="setMode(true)">Тир 2: Выгода</button>
+      </div>
+      <input type="search" id="searchInput" placeholder="Поиск по названию..." oninput="render()">
+    </div>
+    <div class="chips" id="typeChips"></div>
+    <div class="chips" id="sugarChips">
+      <span class="meta">Сахар:</span>
+      <button class="chip active" type="button" data-sugar="all" onclick="setSugar('all')">Все</button>
+      <button class="chip" type="button" data-sugar="with" onclick="setSugar('with')">С сахаром</button>
+      <button class="chip" type="button" data-sugar="free" onclick="setSugar('free')">Без сахара</button>
+    </div>
+  </div>
+
+  <div id="content">
+    <div class="state-box">
+      <div class="spinner"></div>
+      <div>Загружаем актуальные цены...</div>
+    </div>
+  </div>
+
+  <script>
+    const DATA_URL = "https://script.google.com/macros/s/AKfycbyMo39X3LzwuNchT1GBTYyQaxwl322TKXGcmc_r_sg6pyP5YwZcG3SiEIaf64NvlheW/exec?format=json";
+    const ORDER = ["Отлично", "Хорошо", "Норм", "Трэш"];
+    const COLORS = {
+      "Отлично": "#22c55e",
+      "Хорошо": "#84cc16",
+      "Норм": "#f59e0b",
+      "Трэш": "#ef4444"
+    };
+
+    let allItems = [];
+    let allTypes = [];
+    let selectedTypes = new Set();
+    let updatedAt = "";
+    let isTier2 = false;
+    let sugarMode = "all";
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+      });
+    }
+
+    function getStoreDomain(url) {
+      if (!url) return "";
+      try {
+        const host = new URL(url).hostname.replace(/^www\./i, "").toLowerCase();
+        if (!host || host === "lenta.com" || host.endsWith(".lenta.com")) return "";
+        return host;
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function sanitizeNumber(v) {
+      const n = Number(v);
+      return isFinite(n) ? n : 0;
+    }
+
+    function normalizeItem(raw) {
+      const priceCard = sanitizeNumber(raw.price_card);
+      const priceReg = sanitizeNumber(raw.price_reg);
+      const effRaw = sanitizeNumber(raw.eff_price);
+      const effPrice = effRaw > 0 ? effRaw : (priceCard > 0 ? priceCard : priceReg);
+      const oldPrice = sanitizeNumber(raw.old_price);
+      const weightG = sanitizeNumber(raw.weight_g);
+      const ppgRaw = sanitizeNumber(raw.ppg);
+      const ppg = ppgRaw > 0 ? ppgRaw : (weightG > 0 && effPrice > 0 ? effPrice / weightG : 0);
+      const name = String(raw.name || "").trim();
+      const type = String(raw.type || "Прочее").trim();
+      const comp = String(raw.composition || "").trim();
+      const sugarFree = typeof raw.sugar_free === "boolean"
+        ? raw.sugar_free
+        : (name + " " + type + " " + comp).toLowerCase().includes("без сахара");
+
+      return {
+        sku: String(raw.sku || "").trim(),
+        name: name,
+        type: type,
+        sugarFree: sugarFree,
+        weightG: weightG,
+        effPrice: effPrice,
+        oldPrice: oldPrice,
+        ppg: ppg,
+        tier1: String(raw.tier1 || "Норм").trim(),
+        tier2: String(raw.tier2 || raw.tier1 || "Трэш").trim(),
+        inStock: raw.in_stock !== false,
+        url: String(raw.url || "").trim(),
+        imageUrl: String(raw.image_url || raw.photo_url || "").trim()
+      };
+    }
+
+    function setMode(t2) {
+      isTier2 = t2;
+      document.getElementById("btnT1").classList.toggle("active", !t2);
+      document.getElementById("btnT2").classList.toggle("active", t2);
+      render();
+    }
+
+    function setSugar(mode) {
+      sugarMode = mode;
+      document.querySelectorAll("#sugarChips .chip").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.sugar === mode);
+      });
+      render();
+    }
+
+    function renderTypeChips() {
+      const box = document.getElementById("typeChips");
+      if (!allTypes.length) {
+        box.innerHTML = "";
+        return;
+      }
+      const allOn = selectedTypes.size === allTypes.length;
+      let html = '<span class="meta">Тип:</span>';
+      html += '<button class="chip util" type="button" onclick="toggleAllTypes()">' +
+        (allOn ? "Снять все" : "Выбрать все") + "</button>";
+      for (const t of allTypes) {
+        const active = selectedTypes.has(t) ? " active" : "";
+        html += '<button class="chip' + active + '" type="button" data-type="' + esc(t) +
+          '" onclick="toggleType(this.dataset.type)">' + esc(t) + "</button>";
+      }
+      box.innerHTML = html;
+    }
+
+    function toggleAllTypes() {
+      if (selectedTypes.size === allTypes.length) {
+        selectedTypes.clear();
+      } else {
+        selectedTypes = new Set(allTypes);
+      }
+      renderTypeChips();
+      render();
+    }
+
+    function toggleType(type) {
+      if (selectedTypes.has(type)) {
+        selectedTypes.delete(type);
+      } else {
+        selectedTypes.add(type);
+      }
+      renderTypeChips();
+      render();
+    }
+
+    function render() {
+      const content = document.getElementById("content");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = allItems.filter(function (it) {
+        if (!selectedTypes.has(it.type)) return false;
+        if (sugarMode === "with" && it.sugarFree) return false;
+        if (sugarMode === "free" && !it.sugarFree) return false;
+        if (q && !it.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("mainTitle").textContent =
+        "Тир-лист шоколада (" + filtered.length + "/" + allItems.length + ")";
+      document.getElementById("metaLine").textContent =
+        updatedAt ? ("Обновлено: " + updatedAt) : "Актуальный каталог";
+
+      const grouped = { "Отлично": [], "Хорошо": [], "Норм": [], "Трэш": [] };
+      for (const it of filtered) {
+        const key = isTier2 ? it.tier2 : it.tier1;
+        (grouped[key] || grouped["Трэш"]).push(it);
+      }
+
+      let html = "";
+      for (const tier of ORDER) {
+        const list = grouped[tier] || [];
+        const color = COLORS[tier] || "#98a2b3";
+        html += '<section class="tier">';
+        html += '<div class="tier-bar" style="background:' + color + '"></div>';
+        html += '<div class="tier-body">';
+        html += '<div class="tier-title" style="color:' + color + '">' + tier + " (" + list.length + ")</div>";
+
+        if (list.length === 0) {
+          html += '<div class="empty">Нет позиций по текущим фильтрам</div>';
+        } else {
+          html += '<div class="grid">';
+          for (const it of list) {
+            const diff = (it.oldPrice > 0 && it.effPrice > 0) ? (it.effPrice - it.oldPrice) : 0;
+            const hasDiff = Math.abs(diff) >= 0.5;
+            const diffPct = it.oldPrice > 0 ? (diff / it.oldPrice) * 100 : 0;
+            const storeDomain = getStoreDomain(it.url);
+            const tag = it.url ? "a" : "div";
+            const attrs = it.url ? ('href="' + esc(it.url) + '" target="_blank" rel="noopener"') : "";
+
+            html += "<" + tag + ' class="item' + (it.inStock ? "" : " oos") + '" ' + attrs + ">";
+
+            if (it.imageUrl) {
+              html += '<div class="img-wrap"><img loading="lazy" src="' + esc(it.imageUrl) +
+                '" alt="' + esc(it.name) + '" onerror="this.parentNode.innerHTML=\'<span class=\\\'img-ph\\\'>Нет фото</span>\'"></div>';
+            } else {
+              html += '<div class="img-wrap"><span class="img-ph">Нет фото</span></div>';
+            }
+
+            html += '<div class="name">' + esc(it.name) + "</div>";
+            html += '<div class="price-row" style="color:' + color + '">';
+            if (hasDiff) {
+              html += '<span class="old-price">' + it.oldPrice.toFixed(0) + " ₽</span>";
+            }
+            html += (it.effPrice > 0 ? it.effPrice.toFixed(0) + " ₽" : "—");
+            if (it.ppg > 0) {
+              html += " · " + it.ppg.toFixed(2) + " ₽/г";
+            }
+            html += "</div>";
+
+            if (hasDiff) {
+              const cls = diff > 0 ? "up" : "down";
+              const sign = diff > 0 ? "+" : "";
+              html += '<div class="diff ' + cls + '">' + sign + diff.toFixed(0) + " ₽ (" +
+                sign + diffPct.toFixed(1) + "%)</div>";
+            }
+
+            html += '<div class="sub">' + (it.weightG > 0 ? (it.weightG.toFixed(0) + " г · ") : "") +
+              esc(it.type) + "</div>";
+
+            if (storeDomain || !it.inStock) {
+              html += '<div class="badges">';
+              if (storeDomain) {
+                html += '<span class="badge store">' + esc(storeDomain) + "</span>";
+              }
+              if (!it.inStock) {
+                html += '<span class="badge oos">Нет в наличии</span>';
+              }
+              html += "</div>";
+            }
+
+            html += "</" + tag + ">";
+          }
+          html += "</div>";
+        }
+        html += "</div></section>";
+      }
+      content.innerHTML = html;
+    }
+
+    async function loadCatalog() {
+      const content = document.getElementById("content");
+      content.innerHTML = '<div class="state-box"><div class="spinner"></div><div>Загружаем актуальные цены...</div></div>';
+      try {
+        const res = await fetch(DATA_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const rawItems = Array.isArray(data.items) ? data.items : [];
+        allItems = rawItems.map(normalizeItem).filter(function (it) { return it.name.length > 0; });
+        updatedAt = String(data.updated_at || data.updatedAt || "").trim();
+        allTypes = Array.from(new Set(allItems.map(function (i) { return i.type; }))).sort();
+        selectedTypes = new Set(allTypes);
+        renderTypeChips();
+        render();
+      } catch (err) {
+        document.getElementById("metaLine").textContent = "Ошибка загрузки";
+        content.innerHTML =
+          '<div class="state-box">' +
+          '<div>Не удалось загрузить каталог. Проверьте подключение и попробуйте ещё раз.</div>' +
+          '<button class="retry-btn" type="button" onclick="loadCatalog()">Повторить</button>' +
+          "</div>";
+      }
+    }
+
+    loadCatalog();
+  </script>
+</body>
+</html>
