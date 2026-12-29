@@ -38,6 +38,54 @@ function num(v) {
   return isFinite(n) ? n : 0;
 }
 
+function buildCompTags(comp, isSugarFree) {
+  const out = [];
+  const lc = String(comp || "").toLowerCase().replace(/ё/g, "е");
+  const isClean = lc.includes("чистый состав") || lc.includes("чистая какао-основа");
+
+  const cocoaMatch = lc.match(/(\d{2})\s*%\s*какао|какао\s*(\d{2})\s*%/);
+  if (cocoaMatch) {
+    out.push(["какао " + (cocoaMatch[1] || cocoaMatch[2]) + "%", "info"]);
+  }
+
+  let negPart = "";
+  const posPart = lc.replace(/(?:^|[\s,;:\(\[])без\s+((?:(?!,\s*с\s|\s+с\s+[eе]476|\s+но\s|[;\(\)])[\s\S])+)/g, function (_, grp) {
+    negPart += " " + grp;
+    return " ";
+  });
+
+  const hasPalm = /пальм/.test(posPart);
+  const hasVegFat = /раст\.?\s*(?:масл|жир)|растительн[а-я]*\s+(?:масл|жир)|стеарин\s*ши|(?:^|[\s,;:\(\[])ши(?:$|[\s,;:\)\]])/.test(posPart);
+  const hasEkm = /экм|эквивалент\s+масла\s+какао/.test(posPart);
+  const hasE476 = /[eе]476|полиглицерин|pgpr/.test(posPart);
+
+  const negPalm = /пальм|раст\.?\s*(?:масл|жир)|растительн/.test(negPart);
+  const negE476 = /[eе]476|полиглицерин|pgpr/.test(negPart);
+
+  if (hasPalm) {
+    out.push(["пальмовое", "bad"]);
+  } else if (hasVegFat) {
+    out.push(["раст. жиры", "bad"]);
+  } else if (negPalm || isClean) {
+    out.push(["без пальмы", "good"]);
+  }
+
+  if (hasEkm) {
+    out.push(["ЭКМ", "bad"]);
+  }
+
+  if (hasE476) {
+    out.push(["E476", "warn"]);
+  } else if (negE476 || isClean) {
+    out.push(["без E476", "good"]);
+  }
+
+  if (isSugarFree) {
+    out.push(["без сахара", "info"]);
+  }
+  return out;
+}
+
 function normalizeItem(raw) {
   const name = String(raw.name || "").trim();
   const comp = String(raw.composition || raw.comp || "").trim();
@@ -59,17 +107,7 @@ function normalizeItem(raw) {
   const ppg = ppgRaw > 0 ? ppgRaw : (weightG > 0 && eff > 0 ? eff / weightG : null);
   const tags = Array.isArray(raw.tags) ? raw.tags.slice() : [];
   if (!tags.length && comp) {
-    const lc = comp.toLowerCase();
-    if (lc.includes("без пальм") && !lc.includes("е476") && !lc.includes("e476")) {
-      tags.push(["чистый состав", "good"]);
-    } else if (lc.includes("е476") || lc.includes("e476")) {
-      tags.push(["Е476", "warn"]);
-    }
-    if ((lc.includes("пальм") && !lc.includes("без пальм")) || lc.includes("экм") || (lc.includes("ши") && !lc.includes("без ши") && !lc.includes("масло ши?"))) {
-      if (lc.includes("пальм") && !lc.includes("без пальм")) tags.push(["пальмовое", "bad"]);
-      if (lc.includes("экм")) tags.push(["ЭКМ", "bad"]);
-    }
-    if (isSugarFree) tags.push(["без сахара", "info"]);
+    tags.push(...buildCompTags(comp, isSugarFree));
   }
   const url = String(raw.url || "").trim();
   const domain = getStoreDomain(url);
