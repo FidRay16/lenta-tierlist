@@ -8,7 +8,7 @@ import '../constants.dart';
 import '../models/chocolate_item.dart';
 import 'price_normalizer.dart';
 
-/// Локальное хранилище настроек, выбранного магазина, кэша цен,
+/// Локальное хранилище настроек, активного магазина, кэша цен,
 /// журнала изменений цен и правок Тир 1.
 class StorageService {
   static const _kSelectedStore = 'selected_store_json';
@@ -18,15 +18,10 @@ class StorageService {
   static const _kRefreshHistory = 'refresh_history_json';
   static const _kCacheSchemaVersion = 'price_cache_schema_version';
 
+  /// Активный магазин всегда зафиксирован на Брянск (3313), чтобы исключить
+  /// случайную перезапись цен между городами.
   Future<StoreInfo> loadSelectedStore() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kSelectedStore);
-    if (raw == null || raw.isEmpty) return StoreInfo.defaultBryansk;
-    try {
-      return StoreInfo.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-    } catch (_) {
-      return StoreInfo.defaultBryansk;
-    }
+    return StoreInfo.defaultBryansk;
   }
 
   Future<void> saveSelectedStore(StoreInfo store) async {
@@ -108,8 +103,40 @@ class StorageService {
     return File('${dir.path}/prices_cache_$storeId.json');
   }
 
+  /// Санитизация снимка цен относительно базовой цены каталога.
+  /// Если цена в кэше аномально завышена (например, старые копейки ×100 у товара
+  /// «Нет в наличии»), откатывает её к базовой цене из catalog_v1.json.
+  static PriceSnapshot? sanitizeSnapshot(
+    PriceSnapshot snap,
+    ChocolateItem? baseItem, {
+    required void Function() onRepaired,
+  }) {
+    final baseCard = baseItem?.priceCard ?? 0.0;
+    final baseReg = baseItem?.priceReg ?? 0.0;
+    final baseEff = baseItem?.effectivePrice ?? 0.0;
+
+    final badCard = PriceNormalizer.isCorruptedPrice(snap.priceCard, baseEff);
+    final badReg = PriceNormalizer.isCorruptedPrice(snap.priceReg, baseEff);
+    final badEff = PriceNormalizer.isCorruptedPrice(snap.effectivePrice, baseEff);
+
+    if (!badCard && !badReg && !badEff) {
+      return snap;
+    }
+
+    onRepaired();
+    return PriceSnapshot(
+      priceCard: badCard ? (baseCard > 0 ? baseCard : baseEff) : snap.priceCard,
+      priceReg: badReg ? (baseReg > 0 ? baseReg : baseEff) : snap.priceReg,
+      inStock: snap.inStock,
+      fullComposition: snap.fullComposition,
+      updatedAt: snap.updatedAt,
+    );
+  }
+
   /// Авто-исцеление повреждённого кэша v0.3.0/v0.3.1 (где цены хранились в копейках ×100).
-  /// Возвращает true, если кэш был автоматически сброшен.
+  /// Также поштучно откатывает любые зависшие аномальные цены (включая «Нет в наличии»)
+  /// к базовым ценам из catalog_v1.json.
+  /// Возвращает true, если кэш был сброшен или поштучно исправлен.
   Future<bool> healCorruptedCacheIfNeeded({
     required String storeId,
     required List<ChocolateItem> catalogItems,
@@ -128,10 +155,16 @@ class StorageService {
 
     final bySku = {for (final it in catalogItems) it.sku: it};
     var corruptedCount = 0;
+    final sanitized = <String, PriceSnapshot>{};
+
     cached.forEach((sku, snap) {
-      final basePrice = bySku[sku]?.effectivePrice ?? 0.0;
-      if (PriceNormalizer.isCorruptedPrice(snap.effectivePrice, basePrice)) {
-        corruptedCount++;
+      final clean = sanitizeSnapshot(
+        snap,
+        bySku[sku],
+        onRepaired: () => corruptedCount++,
+      );
+      if (clean != null) {
+        sanitized[sku] = clean;
       }
     });
 
@@ -140,6 +173,12 @@ class StorageService {
       await clearRefreshHistory();
       return true;
     }
+
+    if (corruptedCount > 0) {
+      await savePriceCache(storeId, sanitized);
+      return true;
+    }
+
     return false;
   }
 

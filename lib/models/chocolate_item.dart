@@ -12,6 +12,7 @@ class StoreInfo {
   });
 
   String get displayLabel => '$city, $address (ID: $storeId)';
+  String get shortLabel => '$city ($storeId)';
 
   Map<String, dynamic> toJson() => {
         'city': city,
@@ -114,6 +115,8 @@ class PriceRefreshReport {
   final int unchangedCount;
   final int outOfStockCount;
   final List<PriceChangeItem> changes;
+  final List<PriceChangeItem> unchangedItems;
+  final List<PriceChangeItem> outOfStockItems;
 
   const PriceRefreshReport({
     required this.timestampIso,
@@ -122,6 +125,8 @@ class PriceRefreshReport {
     required this.unchangedCount,
     required this.outOfStockCount,
     required this.changes,
+    this.unchangedItems = const [],
+    this.outOfStockItems = const [],
   });
 
   String get shortTimestamp {
@@ -141,6 +146,8 @@ class PriceRefreshReport {
         'unchanged_count': unchangedCount,
         'out_of_stock_count': outOfStockCount,
         'changes': changes.map((c) => c.toJson()).toList(),
+        'unchanged_items': unchangedItems.map((c) => c.toJson()).toList(),
+        'out_of_stock_items': outOfStockItems.map((c) => c.toJson()).toList(),
       };
 
   factory PriceRefreshReport.fromJson(Map<String, dynamic> json) => PriceRefreshReport(
@@ -150,6 +157,12 @@ class PriceRefreshReport {
         unchangedCount: (json['unchanged_count'] as num?)?.toInt() ?? 0,
         outOfStockCount: (json['out_of_stock_count'] as num?)?.toInt() ?? 0,
         changes: (json['changes'] as List<dynamic>? ?? [])
+            .map((e) => PriceChangeItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        unchangedItems: (json['unchanged_items'] as List<dynamic>? ?? [])
+            .map((e) => PriceChangeItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        outOfStockItems: (json['out_of_stock_items'] as List<dynamic>? ?? [])
             .map((e) => PriceChangeItem.fromJson(e as Map<String, dynamic>))
             .toList(),
       );

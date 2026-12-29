@@ -15,9 +15,6 @@ class PriceNormalizer {
     }
     // Если число уже содержит дробную часть (например, 179.99), это рубли.
     final isWhole = (raw - raw.roundToDouble()).abs() < 0.0001;
-    // Целые цены >= 1000 из API Ленты почти гарантированно копейки (например, 17999 -> 179.99 ₽,
-    // 269499 -> 2694.99 ₽). Исключение: ровные тысячи? В Ленте цены оканчиваются на 99/00 копеек,
-    // и из API они всегда приходят в копейках.
     if (isWhole && raw >= 500.0) {
       return _round2(raw / 100.0);
     }
@@ -28,9 +25,22 @@ class PriceNormalizer {
   static bool isCorruptedPrice(double cachedPrice, double catalogPrice) {
     if (cachedPrice <= 0) return false;
     if (cachedPrice > maxReasonableRubPrice) return true;
-    // Если цена внезапно выросла в ~50–150 раз относительно базы (эффект копеек ×100)
+    // Защита для товаров с обычной базовой ценой (< 1000 ₽): цена > 3000 ₽ явно аномальна
+    if (catalogPrice > 0 && catalogPrice < 1000.0 && cachedPrice > 3000.0) {
+      return true;
+    }
+    // Если цена внезапно выросла в >= 20 раз относительно базы (включая эффект копеек 80–120×)
     if (catalogPrice > 0 && cachedPrice >= catalogPrice * 20.0) return true;
     return false;
+  }
+
+  /// Возвращает безопасную цену: при обнаружении аномалии откатывает к базовой цене из каталога.
+  static double sanitizeCachedPrice(double cachedPrice, double catalogPrice) {
+    if (cachedPrice <= 0) return catalogPrice;
+    if (isCorruptedPrice(cachedPrice, catalogPrice)) {
+      return catalogPrice;
+    }
+    return cachedPrice;
   }
 
   static double _round2(double v) => (v * 100.0).roundToDouble() / 100.0;

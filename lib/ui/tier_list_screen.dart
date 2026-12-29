@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../constants.dart';
 import '../models/chocolate_item.dart';
 import '../services/catalog_service.dart';
+import '../services/price_normalizer.dart';
 import '../services/storage_service.dart';
 import '../services/sync_service.dart';
 import '../services/tier_calculator.dart';
@@ -11,6 +12,7 @@ import '../services/update_service.dart';
 import 'price_webview_screen.dart';
 
 enum SugarFilter { all, withSugar, sugarFree }
+enum _ChangelogTab { changed, unchanged, outOfStock }
 
 class TierListScreen extends StatefulWidget {
   const TierListScreen({super.key});
@@ -32,16 +34,11 @@ class _TierListScreenState extends State<TierListScreen> {
     'Трэш': Color(0xFFEF4444),
   };
 
-  static const List<StoreInfo> _presetStores = [
-    StoreInfo.defaultBryansk,
-    StoreInfo(city: 'Москва', address: 'Пример магазина', storeId: '4161'),
-    StoreInfo(city: 'Санкт-Петербург', address: 'Пример магазина', storeId: '3135'),
-  ];
-
   bool _loading = true;
   bool _headerExpanded = true; // Всегда раскрыта по умолчанию, ручное сворачивание
   bool _isTier2 = false; // false = Тир 1: Качество, true = Тир 2: Выгода
 
+  Map<String, ChocolateItem> _baseCatalogBySku = {};
   List<ChocolateItem> _allItems = [];
   List<String> _allTypes = [];
   Set<String> _selectedTypes = {};
@@ -69,13 +66,19 @@ class _TierListScreenState extends State<TierListScreen> {
     final cachedPrices = await _storage.loadPriceCache(store.storeId);
     final history = await _storage.loadRefreshHistory();
 
+    final baseBySku = {for (final it in catalog.items) it.sku: it};
     final merged = catalog.items.map((item) {
       var updated = item;
       if (overrides.containsKey(item.sku)) {
         updated = updated.copyWith(tier1: overrides[item.sku]);
       }
-      final snap = cachedPrices[item.sku];
-      if (snap != null) {
+      final rawSnap = cachedPrices[item.sku];
+      if (rawSnap != null) {
+        final snap = StorageService.sanitizeSnapshot(
+          rawSnap,
+          item,
+          onRepaired: () {},
+        )!;
         updated = updated.copyWith(
           priceCard: snap.priceCard > 0 ? snap.priceCard : updated.priceCard,
           priceReg: snap.priceReg > 0 ? snap.priceReg : updated.priceReg,
@@ -95,6 +98,7 @@ class _TierListScreenState extends State<TierListScreen> {
     if (!mounted) return;
     setState(() {
       _selectedStore = store;
+      _baseCatalogBySku = baseBySku;
       _allItems = merged;
       _allTypes = types;
       _selectedTypes = types.toSet();
@@ -149,36 +153,57 @@ class _TierListScreenState extends State<TierListScreen> {
     );
     if (result == null || result.isEmpty) return;
 
-    // Считаем журнал изменений цен до перезаписи
+    // Считаем журнал изменений цен до перезаписи (с авто-защитой от битых старых цен)
     final changes = <PriceChangeItem>[];
-    var unchanged = 0;
-    var outOfStock = 0;
+    final unchangedItems = <PriceChangeItem>[];
+    final outOfStockItems = <PriceChangeItem>[];
+    final sanitizedResult = <String, PriceSnapshot>{};
 
     final bySku = {for (final it in _allItems) it.sku: it};
-    result.forEach((sku, snap) {
+    result.forEach((sku, rawSnap) {
       final oldItem = bySku[sku];
       if (oldItem == null) return;
-      if (!snap.inStock) outOfStock++;
-      final oldPrice = oldItem.effectivePrice;
-      final newPrice = snap.effectivePrice > 0 ? snap.effectivePrice : oldPrice;
+      final baseItem = _baseCatalogBySku[sku] ?? oldItem;
+      final basePrice = baseItem.effectivePrice;
+
+      final snap = StorageService.sanitizeSnapshot(
+        rawSnap,
+        baseItem,
+        onRepaired: () {},
+      )!;
+      sanitizedResult[sku] = snap;
+
+      final oldPrice = PriceNormalizer.sanitizeCachedPrice(
+        oldItem.effectivePrice,
+        basePrice,
+      );
+      final newPrice = snap.effectivePrice > 0
+          ? PriceNormalizer.sanitizeCachedPrice(snap.effectivePrice, basePrice)
+          : oldPrice;
+      final newT2 = TierCalculator.calculateTier2(
+        tier1: oldItem.tier1,
+        priceRub: newPrice,
+        weightG: oldItem.weightG,
+      );
+      final entry = PriceChangeItem(
+        sku: sku,
+        name: oldItem.name,
+        oldPrice: oldPrice,
+        newPrice: newPrice,
+        newTier2: newT2,
+        inStock: snap.inStock,
+      );
+
+      if (!snap.inStock) {
+        outOfStockItems.add(entry);
+      }
+
       final priceChanged = (newPrice - oldPrice).abs() >= 0.01;
       final stockChanged = oldItem.inStock != snap.inStock;
       if (priceChanged || stockChanged) {
-        final newT2 = TierCalculator.calculateTier2(
-          tier1: oldItem.tier1,
-          priceRub: newPrice,
-          weightG: oldItem.weightG,
-        );
-        changes.add(PriceChangeItem(
-          sku: sku,
-          name: oldItem.name,
-          oldPrice: oldPrice,
-          newPrice: newPrice,
-          newTier2: newT2,
-          inStock: snap.inStock,
-        ));
+        changes.add(entry);
       } else {
-        unchanged++;
+        unchangedItems.add(entry);
       }
     });
 
@@ -186,9 +211,11 @@ class _TierListScreenState extends State<TierListScreen> {
       timestampIso: DateTime.now().toUtc().toIso8601String(),
       storeLabel: _selectedStore.displayLabel,
       updatedCount: changes.length,
-      unchangedCount: unchanged,
-      outOfStockCount: outOfStock,
+      unchangedCount: unchangedItems.length,
+      outOfStockCount: outOfStockItems.length,
       changes: changes,
+      unchangedItems: unchangedItems,
+      outOfStockItems: outOfStockItems,
     );
 
     if (!mounted) return;
@@ -200,8 +227,17 @@ class _TierListScreenState extends State<TierListScreen> {
     }
 
     final existing = await _storage.loadPriceCache(_selectedStore.storeId);
-    existing.addAll(result);
-    await _storage.savePriceCache(_selectedStore.storeId, existing);
+    final sanitizedExisting = <String, PriceSnapshot>{};
+    existing.forEach((sku, snap) {
+      final clean = StorageService.sanitizeSnapshot(
+        snap,
+        _baseCatalogBySku[sku],
+        onRepaired: () {},
+      );
+      if (clean != null) sanitizedExisting[sku] = clean;
+    });
+    sanitizedExisting.addAll(sanitizedResult);
+    await _storage.savePriceCache(_selectedStore.storeId, sanitizedExisting);
     await _storage.prependRefreshReport(report);
     await _bootstrap();
 
@@ -210,118 +246,254 @@ class _TierListScreenState extends State<TierListScreen> {
       _statusText = 'Цены применены: изменилось ${report.updatedCount}, без изменений ${report.unchangedCount}.';
     });
 
-    // Опциональная тихая отправка в Google Таблицу, если пользователь сам указал URL
+    // Автоматическая отправка в Google Таблицу, если в Настройках указан URL Apps Script
     final gasUrl = await _storage.loadGasSyncUrl();
     if (gasUrl.isNotEmpty) {
+      setState(() => _statusText = 'Отправка обновлённых цен в Google Таблицу...');
       final syncRes = await _syncService.pushPricesToSheet(
         gasWebAppUrl: gasUrl,
         store: _selectedStore,
         items: _allItems,
+        report: report,
       );
       if (!mounted) return;
       setState(() => _statusText = syncRes.message);
+    } else {
+      setState(() {
+        _statusText =
+            'Цены применены (изм.: ${report.updatedCount}). Для синхронизации с таблицей укажите URL Apps Script в Настройках.';
+      });
     }
+  }
+
+  Future<void> _onManualSyncToSheet() async {
+    final gasUrl = await _storage.loadGasSyncUrl();
+    if (gasUrl.trim().isEmpty) {
+      if (!mounted) return;
+      setState(() {
+        _statusText = 'URL Apps Script не указан — добавьте ссылку в Настройках (шестерёнка).';
+      });
+      await _showSettingsDialog();
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _statusText = 'Отправка цен в Google Таблицу...');
+    final latestReport = _refreshHistory.isNotEmpty ? _refreshHistory.first : null;
+    final syncRes = await _syncService.pushPricesToSheet(
+      gasWebAppUrl: gasUrl,
+      store: _selectedStore,
+      items: _allItems,
+      report: latestReport,
+    );
+    if (!mounted) return;
+    setState(() => _statusText = syncRes.message);
+  }
+
+  Widget _buildChangelogTabChip({
+    required String label,
+    required bool selected,
+    required Color accentColor,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 140),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: selected
+                ? accentColor.withValues(alpha: 0.2)
+                : const Color(0xFF1D212B),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: selected ? accentColor : const Color(0xFF2A303E),
+              width: selected ? 1.5 : 1.0,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected ? Colors.white : const Color(0xFFD0D5DD),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Future<bool?> _showChangelogDialog({PriceRefreshReport? latest, bool isPreview = false}) {
     final report = latest ?? (_refreshHistory.isNotEmpty ? _refreshHistory.first : null);
+    var activeTab = _ChangelogTab.changed;
+
     return showDialog<bool>(
       context: context,
       barrierDismissible: !isPreview,
-      builder: (ctx) => AlertDialog(
-        title: Text(isPreview ? 'Предпросмотр изменений цен' : 'Журнал изменений цен'),
-        content: SizedBox(
-          width: 480,
-          child: report == null
-              ? const Text('Обновлений цен ещё не было. Нажмите «Обновить цены», чтобы увидеть статистику изменений.')
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${report.shortTimestamp} · ${report.storeLabel}',
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF98A2B3)),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) {
+          List<PriceChangeItem> activeItems = const [];
+          int tabCount = 0;
+          String emptyMessage = '';
+
+          if (report != null) {
+            switch (activeTab) {
+              case _ChangelogTab.changed:
+                activeItems = report.changes;
+                tabCount = report.updatedCount;
+                emptyMessage = 'Ни одна цена не изменилась.';
+                break;
+              case _ChangelogTab.unchanged:
+                activeItems = report.unchangedItems;
+                tabCount = report.unchangedCount;
+                emptyMessage = tabCount > 0
+                    ? 'В этой записи журнала сохранён только счётчик. После следующего обновления цен здесь появится полный список.'
+                    : 'Все позиции изменились.';
+                break;
+              case _ChangelogTab.outOfStock:
+                activeItems = report.outOfStockItems;
+                tabCount = report.outOfStockCount;
+                emptyMessage = tabCount > 0
+                    ? 'В этой записи журнала сохранён только счётчик. После следующего обновления цен здесь появится полный список.'
+                    : 'Все позиции в наличии.';
+                break;
+            }
+          }
+
+          return AlertDialog(
+            title: Text(isPreview ? 'Предпросмотр изменений цен' : 'Журнал изменений цен'),
+            content: SizedBox(
+              width: 500,
+              child: report == null
+                  ? const Text('Обновлений цен ещё не было. Нажмите «Обновить цены», чтобы увидеть статистику изменений.')
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Chip(label: Text('Изменилось: ${report.updatedCount}')),
-                        Chip(label: Text('Без изменений: ${report.unchangedCount}')),
-                        Chip(label: Text('Нет в наличии: ${report.outOfStockCount}')),
+                        Text(
+                          '${report.shortTimestamp} · ${report.storeLabel}',
+                          style: const TextStyle(fontSize: 12, color: Color(0xFF98A2B3)),
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            _buildChangelogTabChip(
+                              label: 'Изменилось: ${report.updatedCount}',
+                              selected: activeTab == _ChangelogTab.changed,
+                              accentColor: const Color(0xFF22C55E),
+                              onTap: () => setDialogState(() => activeTab = _ChangelogTab.changed),
+                            ),
+                            _buildChangelogTabChip(
+                              label: 'Без изменений: ${report.unchangedCount}',
+                              selected: activeTab == _ChangelogTab.unchanged,
+                              accentColor: const Color(0xFF60A5FA),
+                              onTap: () => setDialogState(() => activeTab = _ChangelogTab.unchanged),
+                            ),
+                            _buildChangelogTabChip(
+                              label: 'Нет в наличии: ${report.outOfStockCount}',
+                              selected: activeTab == _ChangelogTab.outOfStock,
+                              accentColor: const Color(0xFFEF4444),
+                              onTap: () => setDialogState(() => activeTab = _ChangelogTab.outOfStock),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        if (activeItems.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Text(
+                              emptyMessage,
+                              style: const TextStyle(fontSize: 13, color: Color(0xFFD0D5DD)),
+                            ),
+                          )
+                        else
+                          Flexible(
+                            child: ListView.separated(
+                              shrinkWrap: true,
+                              itemCount: activeItems.length,
+                              separatorBuilder: (_, __) => const Divider(height: 10),
+                              itemBuilder: (_, idx) {
+                                final c = activeItems[idx];
+                                final String subtitle;
+                                final Color color;
+
+                                if (activeTab == _ChangelogTab.changed) {
+                                  final up = c.diffRub > 0;
+                                  color = !c.inStock
+                                      ? const Color(0xFFEF4444)
+                                      : (up ? const Color(0xFFEF4444) : const Color(0xFF22C55E));
+                                  final sign = c.diffRub > 0 ? '+' : '';
+                                  subtitle =
+                                      '${c.oldPrice.toStringAsFixed(0)} → ${c.newPrice.toStringAsFixed(0)} ₽ '
+                                      '($sign${c.diffRub.toStringAsFixed(0)} ₽, $sign${c.diffPct.toStringAsFixed(1)}%) '
+                                      '· Т2: ${c.newTier2}${c.inStock ? "" : " · Нет в наличии"}';
+                                } else if (activeTab == _ChangelogTab.unchanged) {
+                                  color = c.inStock ? const Color(0xFF98A2B3) : const Color(0xFFEF4444);
+                                  subtitle =
+                                      'Цена: ${c.oldPrice.toStringAsFixed(0)} ₽ · Т2: ${c.newTier2}'
+                                      ' · ${c.inStock ? "В наличии" : "Нет в наличии"}';
+                                } else {
+                                  color = const Color(0xFFEF4444);
+                                  subtitle =
+                                      'Прежняя цена: ${c.oldPrice.toStringAsFixed(0)} ₽ · Т2: ${c.newTier2} · Нет в наличии';
+                                }
+
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      c.name,
+                                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      subtitle,
+                                      style: TextStyle(fontSize: 12, color: color),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    if (report.changes.isEmpty)
-                      const Text(
-                        'Ни одна цена не изменилась.',
-                        style: TextStyle(fontSize: 13, color: Color(0xFFD0D5DD)),
-                      )
-                    else
-                      Flexible(
-                        child: ListView.separated(
-                          shrinkWrap: true,
-                          itemCount: report.changes.length,
-                          separatorBuilder: (_, __) => const Divider(height: 10),
-                          itemBuilder: (_, idx) {
-                            final c = report.changes[idx];
-                            final up = c.diffRub > 0;
-                            final color = !c.inStock
-                                ? const Color(0xFFEF4444)
-                                : (up ? const Color(0xFFEF4444) : const Color(0xFF22C55E));
-                            final sign = c.diffRub > 0 ? '+' : '';
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  c.name,
-                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  '${c.oldPrice.toStringAsFixed(0)} → ${c.newPrice.toStringAsFixed(0)} ₽ '
-                                  '($sign${c.diffRub.toStringAsFixed(0)} ₽, $sign${c.diffPct.toStringAsFixed(1)}%) '
-                                  '· Т2: ${c.newTier2}${c.inStock ? "" : " · Нет в наличии"}',
-                                  style: TextStyle(fontSize: 12, color: color),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
+            ),
+            actions: isPreview
+                ? [
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('Отмена'),
+                    ),
+                    FilledButton.icon(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      icon: const Icon(Icons.check),
+                      label: const Text('Применить'),
+                    ),
+                  ]
+                : [
+                    TextButton.icon(
+                      onPressed: () async {
+                        Navigator.pop(ctx, false);
+                        await _resetPriceCacheWithConfirm();
+                      },
+                      icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                      label: const Text(
+                        'Сбросить кэш цен',
+                        style: TextStyle(color: Color(0xFFEF4444)),
                       ),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('Закрыть'),
+                    ),
                   ],
-                ),
-        ),
-        actions: isPreview
-            ? [
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Отмена'),
-                ),
-                FilledButton.icon(
-                  onPressed: () => Navigator.pop(ctx, true),
-                  icon: const Icon(Icons.check),
-                  label: const Text('Применить'),
-                ),
-              ]
-            : [
-                TextButton.icon(
-                  onPressed: () async {
-                    Navigator.pop(ctx, false);
-                    await _resetPriceCacheWithConfirm();
-                  },
-                  icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
-                  label: const Text(
-                    'Сбросить кэш цен',
-                    style: TextStyle(color: Color(0xFFEF4444)),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Закрыть'),
-                ),
-              ],
+          );
+        },
       ),
     );
   }
@@ -526,11 +698,6 @@ class _TierListScreenState extends State<TierListScreen> {
       if (!mounted) return;
       setState(() => _statusText = 'Настройки сохранены.');
     }
-  }
-
-  Future<void> _selectStore(StoreInfo store) async {
-    await _storage.saveSelectedStore(store);
-    await _bootstrap();
   }
 
   void _showItemDetails(ChocolateItem item) {
@@ -789,26 +956,35 @@ class _TierListScreenState extends State<TierListScreen> {
                           onSelectionChanged: (s) =>
                               setState(() => _isTier2 = s.first),
                         ),
-                        DropdownButton<String>(
-                          value: _presetStores
-                                  .any((s) => s.storeId == _selectedStore.storeId)
-                              ? _selectedStore.storeId
-                              : null,
-                          hint: Text(_selectedStore.city),
-                          items: _presetStores
-                              .map(
-                                (s) => DropdownMenuItem(
-                                  value: s.storeId,
-                                  child: Text('${s.city} (${s.storeId})'),
+                        Tooltip(
+                          message: 'Активный магазин: ${_selectedStore.displayLabel}',
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF1D212B),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: const Color(0xFF2A303E)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.store_outlined,
+                                  size: 15,
+                                  color: Color(0xFF22C55E),
                                 ),
-                              )
-                              .toList(),
-                          onChanged: (id) {
-                            if (id == null) return;
-                            final found =
-                                _presetStores.firstWhere((s) => s.storeId == id);
-                            _selectStore(found);
-                          },
+                                const SizedBox(width: 6),
+                                Text(
+                                  _selectedStore.shortLabel,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFFE4E7EC),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                         FilledButton.icon(
                           onPressed: _onUpdatePrices,
@@ -819,6 +995,11 @@ class _TierListScreenState extends State<TierListScreen> {
                           onPressed: () => _showChangelogDialog(),
                           icon: const Icon(Icons.history, size: 16),
                           label: const Text('Журнал цен'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: _onManualSyncToSheet,
+                          icon: const Icon(Icons.cloud_upload_outlined, size: 16),
+                          label: const Text('Отправить в таблицу'),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => _checkUpdates(silent: false),
