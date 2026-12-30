@@ -2,6 +2,7 @@
 .meta{flex-wrap:wrap;row-gap:2px}
 .price{white-space:nowrap;display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 4px}
 .reg-price{text-decoration:line-through;color:#667085;font-size:10px;font-weight:500}
+.cur-price{color:#f8fafc;font-weight:700;font-size:12px}
 .wt{color:#7c879b;font-weight:500}
 .modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(6,8,12,0.74);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
@@ -72,10 +73,9 @@ function num(v) {
 function cleanCompDisplay(comp) {
   let s = String(comp || "").trim();
   if (!s) return "";
-  s = s.replace(/\s+с\s+ЗМК\b/gi, "");
-  s = s.replace(/\bЗМК\s*\(([^)]+)\)/gi, "$1");
-  s = s.replace(/\s*[,\/]\s*ЗМК\b/gi, "");
-  s = s.replace(/\bЗМК\b/gi, "");
+  s = s.replace(/\s+с\s+ЗМК\b/gi, " с заменителем масла какао");
+  s = s.replace(/\/\s*ЗМК\b/gi, " и заменителем масла какао");
+  s = s.replace(/\bЗМК\b/gi, "заменитель масла какао");
   s = s.replace(/без\s+пальм[ыа]\s+и\s+[eе]476/gi, "без пальмы, без E476");
   s = s.replace(/\s{2,}/g, " ").replace(/^[\s,;/]+|[\s,;/]+$/g, "");
   return s;
@@ -335,7 +335,7 @@ const regStrikeHtml = hasRegStrike ? `<span class="reg-price" title="Без Ка
 const diffHtml = hasDiff ? `<span class="price-diff ${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '+' : ''}${Math.round(diff)} ₽ (${diff > 0 ? '+' : ''}${diffPct.toFixed(0)}%)</span>` : '';
 const wtText = fmtWeight(it.weight_g);
 const wtHtml = wtText ? `<span class="wt">· ${wtText}</span>` : '';
-const priceHtml = priceNum != null ? `<span class="price">${oldHtml}${regStrikeHtml}<span>${Math.round(priceNum)} ₽</span>${wtHtml}${diffHtml}</span>` : (wtText ? `<span class="price"><span class="wt">${wtText}</span></span>` : '');
+const priceHtml = priceNum != null ? `<span class="price">${oldHtml}${regStrikeHtml}<span class="cur-price">${Math.round(priceNum)} ₽</span>${wtHtml}${diffHtml}</span>` : (wtText ? `<span class="price"><span class="wt">${wtText}</span></span>` : '');
 const otherLabel = mode === 't1' ? 'Выгода' : 'Качество';
 const otherVal = mode === 't1' ? it.t2 : it.t1;
 const fallbackHtml = `<div class="${badgeClass(it.cat)}"><div class="badge-brand">${esc(it.brand)}</div><div class="badge-cat">${esc(it.cat === 'Наборы и ассорти' ? 'НАБОРЫ' : it.cat)}</div></div>`;
