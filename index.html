@@ -25,7 +25,11 @@
 .modal-tier-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .modal-comp-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .modal-comp-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted)}
+.modal-comp-note{font-size:12.5px;line-height:1.4;color:#cbd5e1;background:rgba(255,255,255,0.04);border-left:2px solid #475467;padding:6px 9px;border-radius:0 6px 6px 0}
+.modal-comp-sub{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);margin-top:2px}
 .modal-comp-text{font-size:13.5px;line-height:1.48;color:#e2e8f0;word-break:break-word}
+.hl-bad{background:rgba(239,68,68,0.22);color:#fca5a5;padding:0 3px;border-radius:3px;font-weight:600}
+.hl-warn{background:rgba(245,158,11,0.22);color:#fcd34d;padding:0 3px;border-radius:3px;font-weight:600}
 .modal-foot{padding:12px 14px;border-top:1px solid var(--border);background:var(--panel)}
 .modal-cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border-radius:10px;background:#f59e0b;color:#111318;font-size:14.5px;font-weight:800;text-decoration:none;transition:opacity 0.15s ease}
 .modal-cta:hover{opacity:0.92}
@@ -482,8 +486,22 @@ function openItemModal(it) {
   const tagsHtml = (it.tags || []).map(([txt, cls]) => `<span class="tag ${cls === 'ok' ? 'good' : cls}">${esc(txt)}</span>`).join('');
   const c1 = TIER_COLORS[it.t1] || '#98a2b3';
   const c2 = TIER_COLORS[it.t2] || '#98a2b3';
-  const rawCompText = it.full_comp || cleanCompDisplay(it.comp);
-  const compText = rawCompText ? esc(rawCompText) : 'Состав не указан в таблице.';
+  function highlightComp(str) {
+    let s = esc(str);
+    s = s.replace(/(пальмов[а-я]*\s+масл[а-я]*|пальмоядров[а-я]*(?:\s+масл[а-я]*)?|масл[а-я]*\s+ши|стеарин\s+ши|растительн[а-я]*\s+(?:жир[а-я]*|масл[а-я]*)|жир[а-я]*\s+растительн[а-я]*|жир[а-я]*\s+спец\.?\s*назначения|эквивалент[а-я]*\s+масла\s+какао|заменител[а-я]*\s+масла\s+какао|улучшител[а-я]*\s+масла\s+какао)/gi, '<mark class="hl-bad">$1</mark>');
+    s = s.replace(/([EЕ]\s*476|эфиры\s+полиглицерина[^,;.)]*)/gi, '<mark class="hl-warn">$1</mark>');
+    return s;
+  }
+  const shortComp = cleanCompDisplay(it.comp);
+  const fullComp = cleanCompDisplay(it.full_comp);
+  let compBodyHtml = '';
+  if (fullComp && shortComp && shortComp.toLowerCase() !== fullComp.toLowerCase()) {
+    compBodyHtml = `<div class="modal-comp-note">${esc(shortComp)}</div><div class="modal-comp-sub">Полный состав</div><div class="modal-comp-text">${highlightComp(fullComp)}</div>`;
+  } else if (fullComp || shortComp) {
+    compBodyHtml = `<div class="modal-comp-text">${highlightComp(fullComp || shortComp)}</div>`;
+  } else {
+    compBodyHtml = `<div class="modal-comp-text">Состав не указан в таблице.</div>`;
+  }
 
   modalBody.innerHTML = `
     <div class="modal-thumb">${thumbHtml}</div>
@@ -501,7 +519,7 @@ function openItemModal(it) {
     <div class="modal-comp-box">
       <div class="modal-comp-lbl">Состав</div>
       ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ''}
-      <div class="modal-comp-text">${compText}</div>
+      ${compBodyHtml}
     </div>
   `;
 
